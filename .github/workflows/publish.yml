@@ -12,6 +12,9 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
       - name: Download verified static preview
         env:
           GH_TOKEN: ${{ github.token }}
@@ -24,6 +27,25 @@ jobs:
           echo "959a86dd3165edea56457648d6394a7dd73e5f2fbe0a1efe0bc8e8c2b9e030ba  wedding-update.zip" | sha256sum --check
           unzip -q editorial-preview.zip -d dist
           unzip -oq wedding-update.zip -d dist
+      - name: Apply reviewed page and style updates
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, shutil
+          manifest = json.loads(Path('copy-update-manifest.json').read_text())
+          root = Path('overrides')
+          actual = {str(p.relative_to(root)) for p in root.rglob('*') if p.is_file()}
+          assert actual == set(manifest['files']), 'Override manifest does not match files'
+          for name, expected in manifest['files'].items():
+              path = Path(name)
+              assert not path.is_absolute() and '..' not in path.parts
+              source = root/path
+              assert hashlib.sha256(source.read_bytes()).hexdigest() == expected, name
+              dest = Path('dist')/path
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(source, dest)
+          print('Applied reviewed pages from '+manifest['source_commit'])
+          PY
           test -f dist/index.html
           test -f dist/weddings/index.html
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
