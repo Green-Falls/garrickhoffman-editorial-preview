@@ -46,6 +46,15 @@ jobs:
               shutil.copy2(source, dest)
           print('Applied reviewed pages from '+manifest['source_commit'])
           PY
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          errors=set()
+          for page in Path('dist/6.3').rglob('*.html'):
+              for url in re.findall(r'/garrickhoffman-editorial-preview/([^"\s?#,]+)',page.read_text()):
+                  if not (Path('dist')/url).exists(): errors.add(url)
+          if errors: raise SystemExit('Missing preview assets: '+str(sorted(errors)))
+          PY
           test -f dist/index.html
           test -f dist/weddings/index.html
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
