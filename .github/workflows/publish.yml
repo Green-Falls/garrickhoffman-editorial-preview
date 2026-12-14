@@ -51,6 +51,10 @@ jobs:
           from pathlib import Path
           errors=set()
           for page in Path('dist/6.3').rglob('*.html'):
+              # Version the shared CSS so updated navigation reaches returning reviewers.
+              html = page.read_text()
+              html = re.sub(r'(/6\.3/_astro/Base\.[\w-]+\.css)"',r'\1?v=menu-420"',html)
+              page.write_text(html)
               for url in re.findall(r'/garrickhoffman-editorial-preview/([^"\s?#,]+)',page.read_text()):
                   if not (Path('dist')/url).exists(): errors.add(url)
           if errors: raise SystemExit('Missing preview assets: '+str(sorted(errors)))
@@ -110,5 +114,30 @@ jobs:
                 for (const styles of result) assert.deepEqual(styles,['0px','none','none']);
               }
             }
+            for (const width of [390,834,1440]) {
+              await page.setViewportSize({width,height:900});
+              const nav = page.locator('[data-nav]');
+              const toggle = page.locator('[data-nav-toggle]');
+              if (width < 1024) {
+                await toggle.click();
+                assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+                assert.match(await nav.evaluate(n=>getComputedStyle(n).transitionDuration),/0\.42s/);
+                await nav.evaluate(n=>Promise.all(n.getAnimations({subtree:true}).map(a=>a.finished)));
+                assert.equal(await nav.evaluate(n=>getComputedStyle(n).opacity),'1');
+                await page.keyboard.press('Escape');
+                assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+                assert.match(await nav.evaluate(n=>getComputedStyle(n).transitionDuration),/0\.28s/);
+                await nav.waitFor({state:'hidden'});
+              } else {
+                const link = nav.locator('a').first();
+                await link.hover();
+                assert.match(await link.evaluate(n=>getComputedStyle(n).transitionDuration),/0\.36s/);
+              }
+              console.log('Menu verified',width);
+            }
+            await page.setViewportSize({width:390,height:844});
+            await page.emulateMedia({reducedMotion:'reduce'});
+            await page.locator('[data-nav-toggle]').click();
+            assert.equal(await page.locator('[data-nav]').evaluate(n=>n.getAnimations({subtree:true}).length),0);
           } finally {await browser.close()}
           JS
