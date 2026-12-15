@@ -165,3 +165,14 @@ main[data-page]{overflow-wrap:break-word}
  [data-page=commercial] .gh-cover>.frame img{object-position:74% center}
  [data-page=commercial] .gh-cover .hero-copy{width:calc(100% - 40px)}
 }
+
+/* Preserve the subject in each landscape-format portfolio link. */
+[data-page=portfolio] .work-entry img[src*="katahdin-campfire"]{object-position:50% 91%}
+[data-page=portfolio] .work-entry img[src*="amc-cabin"]{object-position:50% 86%}
+[data-page=portfolio] .work-entry img[src*="public-defenders"]{object-position:50% 12%}
+[data-page=portfolio] .work-entry img[src*="garrick-portrait"]{object-position:50% 6%}
+[data-page=portfolio] .work-entry img[src*="wedding-evening"]{object-position:50% 56%}
+[data-page=portfolio] .work-entry img[src*="lifespace-chicago"]{object-position:50% 35%}
+@media(min-width:761px){
+ [data-page=outdoor-lifestyle] .hero-scrim{background:linear-gradient(#0a1c1ee0,transparent 31%),linear-gradient(82deg,#0e2121ed,#11232383 32%,transparent 68%)}
+}

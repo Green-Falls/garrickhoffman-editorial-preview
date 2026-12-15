@@ -274,7 +274,7 @@ for p,file in pages.items():
         s=inquiry(p,s)
     s=re.sub(r'<nav id="site-nav".*?</ul></nav>',nav,s,flags=re.S)
     s=s.replace('<nav aria-label="Footer">','<nav aria-label="Footer">'+link('faq','FAQ')+link('acting','Acting')+link('portraits','Portraits'))
-    s=s.replace('</head>',f'<link rel="stylesheet" href="{base}/field/field.css"><script defer src="{base}/field/field.js"></script></head>')
+    s=s.replace('</head>',f'<link rel="stylesheet" href="{base}/field/field.css?v=64c"><script defer src="{base}/field/field.js?v=64c"></script></head>')
     s=s.replace('<main id="main">',f'<main id="main" data-page="{p or "home"}">')
     def eager(m):
         img=m[0].replace('loading="lazy"','loading="eager"')
