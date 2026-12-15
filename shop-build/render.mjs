@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 function build(){
  const root=process.argv[2]||'dist',base=process.argv[3]||'';
- const products=JSON.parse(readFileSync(process.argv[4]||'store.json','utf8'));
+ const products=JSON.parse(readFileSync(process.argv[4]||'store.json','utf8'),(k,v)=>typeof v==='string'?v.replaceAll('&#8220;','“').replaceAll('&#8221;','”').replace(/ +, /g,', '):v);
  const site='https://www.garrickhoffman.com';
  const cart=site+'/shop/cart/';
  const shell=readFileSync(join(root,'shop/index.html'),'utf8');
@@ -81,7 +81,7 @@ function build(){
  const collection=(list,title)=>({'@type':'CollectionPage',name:title,mainEntity:{'@type':'ItemList',itemListElement:list.map((p,i)=>({'@type':'ListItem',position:i+1,url:site+url(p),name:p.name}))}});
  const hero=products.find(p=>p.slug==='mount-washington-snowliage-canvas-print')||products[0];
  const home=readFileSync(join(root,'index.html'),'utf8');
- const landscape=home.match(/<picture\b[^>]*>[\s\S]*?<\/picture>/g)?.find(s=>s.includes('fallfest-dock'))?.replace(/loading="lazy"/g,'loading="eager" fetchpriority="high"').replace(/sizes="[^"]*"/g,'sizes="100vw"');
+ const landscape=home.match(/<picture\b[^>]*>[\s\S]*?<\/picture>/g)?.find(s=>s.includes('fallfest-dock'))?.replace(/fetchpriority="auto"/g,'fetchpriority="high"').replace(/loading="lazy"/g,'loading="eager"').replace(/sizes="[^"]*"/g,'sizes="100vw"');
  const opening=`<section class="s-hero scenery">${landscape||`<img src="${esc(hero.pictures[0])}" alt="${esc(hero.name)}">`}<div class="shell"><div><h1>Prints from<br>the trail</h1><p>Some of my favorite days in Maine and the White Mountains, ready for a spot on your wall.</p><a class="s-action" href="${base}/shop/products/">Shop all products <span aria-hidden="true">→</span></a></div></div></section>`;
  const themes=['Coast','Mountains','Lakes and rivers','Fields and farms'].filter(v=>products.some(p=>subject(p)===v));
  const editorial=`<nav class="scenes" aria-label="Shop by landscape"><div class="shell"><h2>Shop by landscape</h2>${themes.map(v=>`<a href="${base}/shop/products/?scene=${encodeURIComponent(v)}">${v} <span aria-hidden="true">→</span></a>`).join('')}</div></nav>`;

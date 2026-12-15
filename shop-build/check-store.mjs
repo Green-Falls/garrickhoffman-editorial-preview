@@ -49,7 +49,7 @@ try{
  await page.locator('#print-shop summary').first().click();
  assert.match(await page.locator('.s-description').innerText(),/Hanging hardware/i);
  await page.locator('.quick-size button').nth(1).click();
- assert.equal(await page.locator('.s-price').textContent(),'$95.00');
+ assert.equal(await page.locator('.s-price').textContent(),new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Number(await page.locator('.s-buy option:checked').getAttribute('data-price'))/100));
  assert.equal(await page.locator('.formats a').count(),2);
  console.log('Verified filters, reset, zoom, full specifications, quick size and format links');
  const sel=page.locator('select[name=add-to-cart]');
@@ -58,7 +58,7 @@ try{
  await page.locator('[name=quantity]').fill('2');
  assert.equal(await page.locator('.s-price').textContent(),new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(v[1]*2/100)+' subtotal');
  const req=page.waitForRequest(r=>r.url().includes('/shop/cart/?'));
- await page.locator('.s-buy button').click();
+ await page.locator('.s-buy button[type=submit]').click();
  const dest=new URL((await req).url());
  assert.equal(dest.origin,'https://www.garrickhoffman.com');
  assert.equal(dest.searchParams.get('add-to-cart'),v[0]);
