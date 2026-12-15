@@ -1,0 +1,72 @@
+/* Keep the original composition throughout the album. */
+#weddings {--gutter:clamp(12px,1.6vw,28px);--space:clamp(48px,7vw,116px);color:#464739;background:#f2eee3}
+#weddings :is(.frame,picture,img) {border-radius:0;clip-path:none;mask:none}
+#weddings .hero-copy h1 {max-width:12ch;margin:0 0 28px;font-size:clamp(48px,5.6vw,94px);line-height:1.02}
+#weddings .hero-scrim {background:linear-gradient(#0c1313b8,transparent 35%),linear-gradient(65deg,#090e0edb,transparent 57%)}
+#weddings .frame:not(.frame-hero) {position:relative;inset:auto;width:100%;height:auto;aspect-ratio:var(--photo-ratio);margin:0;background:none}
+#weddings .frame:not(.frame-hero) :is(picture,img) {display:block;width:100%;height:100%;object-fit:contain;transform:none}
+.wedding-wrap {width:min(88%,1320px);margin-inline:auto}
+.wd-day,.wd-sun,.wd-night {padding-block:var(--space)}
+.wd-row,.wd-me {display:grid;gap:var(--gutter);align-items:center}
+.wd-row>*,.wd-me>* {min-width:0}
+.wd-opening {grid-template-columns:1.442fr .665fr}
+.wd-party {grid-template-columns:2fr 3fr;margin-block:var(--space)}
+.wd-three {grid-template-columns:repeat(3,1fr)}
+.wd-copy {width:min(90%,430px);margin-inline:auto}
+#weddings .wd-copy h2 {font:500 clamp(36px,4.2vw,70px)/1.02 "National Park",sans-serif;letter-spacing:-.025em;color:inherit;text-wrap:balance;margin:0 0 22px}
+#weddings .wd-copy p {font-size:clamp(17px,1.35vw,21px);line-height:1.6;margin:0;text-wrap:pretty}
+.wd-copy a {margin-top:24px}
+.wd-party .wd-copy {margin-left:0}
+.wd-sun {background:#fbf9f2}
+.wd-pause,.wd-end {grid-template-columns:4fr 5fr;max-width:1080px;margin-inline:auto}
+.wd-pair {grid-template-columns:1fr 1fr;margin-top:var(--space)}
+.wd-night {background:#203737;color:#fbf9f2}
+.wd-music {grid-template-columns:1.3fr 1fr;margin:0 auto var(--space);max-width:1140px}
+.wd-end {margin-top:var(--space)}
+.wd-me {grid-template-columns:2fr 3fr;max-width:940px;padding-block:var(--space);gap:7%}
+.wd-me .wd-copy {width:100%;max-width:500px}
+.wedding-questions {border-top:1px solid #46473955}
+.wedding-questions {max-width:920px;padding-top:72px;margin-bottom:48px}
+.wedding-questions .chapter {padding:0}
+.wedding-questions .wrap {width:100%}
+.wedding-questions .faq {max-width:none;margin-top:24px}
+.wedding-questions h2 {font-size:28px;max-width:500px}
+.wedding-questions summary {font-size:21px;padding-inline:0;min-height:64px}
+.wedding-story .wedding-questions details[open] {background:none}
+.wedding-questions details p {padding-left:0;font-size:16px}
+@media(max-width:950px){
+  .wedding-wrap {width:92%}
+  #weddings .wd-copy h2 {font-size:36px}
+  .wd-party,.wd-music {grid-template-columns:1fr 1.15fr}
+  .wd-music .wd-copy {margin-left:0}
+}
+@media(max-width:760px){
+  #weddings .gh-cover {align-items:flex-start;min-height:clamp(600px,87svh,800px)}
+  #weddings .hero-copy {width:calc(100% - 40px);padding-top:clamp(92px,13svh,112px)}
+  #weddings .hero-copy h1 {font-size:clamp(34px,min(10.5vw,5.1svh),52px);margin-bottom:20px}
+  #weddings .hero-scrim {background:linear-gradient(#0c1414e0, #0c141499 32%,transparent 53%)}
+  #weddings .frame-hero img {object-position:53% 50%}
+  .wedding-wrap {width:calc(100% - 36px)}
+  .wd-row,.wd-me {grid-template-columns:1fr}
+  .wd-copy,.wd-me .wd-copy {width:100%;margin:0}
+  .wd-party,.wd-pause,.wd-music,.wd-end,.wd-me {gap:30px}
+  .wd-opening .is-portrait,.wd-pause .frame,.wd-end .frame {max-width:80%;justify-self:center}
+  .wd-three {grid-template-columns:1fr 1fr}
+  .wd-three .frame:last-child {grid-column:1/-1}
+  .wd-pair {grid-template-columns:1fr 1fr;margin-top:30px}
+  .wd-music {margin-bottom:var(--gutter)}
+  .wd-me a:first-child {max-width:62%}
+  .wedding-questions {padding-top:44px;margin-bottom:24px}
+  .wedding-questions summary {font-size:18px}
+}
+/* Keep the compact inquiry introduction beside its fields on tablets. */
+@media(min-width:701px) and (max-width:1023px) {
+  .inquiry.inquiry-compact .inquiry-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px}
+  .inquiry.inquiry-compact .inquiry-copy {display:block;margin-bottom:0}
+  .inquiry.inquiry-compact .inquiry-copy h2 {font-size:30px}
+  .inquiry.inquiry-compact .inquiry-direct {overflow-wrap:anywhere}
+}
+
+@media(min-width:761px) and (max-width:1023px){
+  #weddings .hero-copy {width:92%}
+}
