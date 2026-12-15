@@ -25,7 +25,7 @@ async function collect(type) {
 }
 const products=await collect(false);
 const variants=new Map((await collect(true)).map(v=>[v.id,v]));
-const clean=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&#8217;/g,'’').replace(/&nbsp;/g,' ').replace(/[\u2013\u2014]/g,', ').replace(/\s+/g,' ').trim();
+const clean=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&#0*38;/g,'&').replace(/&#(?:8211|8212);/g,', ').replace(/&quot;/g,'"').replace(/&#0*39;/g,"'").replace(/&times;/g,'×').replace(/&#8217;/g,'’').replace(/&nbsp;/g,' ').replace(/[\u2013\u2014]/g,', ').replace(/\s+/g,' ').trim();
 function image(pic){
  if(!pic)return '';
  const u=new URL(pic.src);
@@ -33,6 +33,7 @@ function image(pic){
  assert.ok(u.pathname.startsWith('/wp-content/uploads/'));
  return u.href;
 }
+const paragraphs=s=>String(s||'').split(/<br\s*\/?>|<\/(?:p|li|h[1-6])>|•/i).map(clean).filter(Boolean);
 const catalog=products.map(p=>{
  assert.match(p.slug,/^[a-z0-9_-]+$/);
  assert.equal(p.prices.currency_code,'USD');
@@ -48,8 +49,11 @@ const catalog=products.map(p=>{
    return {id:v.id,label:values.join(' / '),price:Number(item.prices.price),available:item.is_in_stock&&item.is_purchasable,photo:image(item.images[0])};
  }).filter(Boolean);
  assert.ok(p.images.length&&options.length===p.variations.length,p.slug);
- const pictures=p.images.slice(0,6).map(image);
- return {id:p.id,slug:p.slug,name:clean(p.name),type:p.type,categories:p.categories.map(c=>c.slug),pictures,thumb:p.images[0]?.thumbnail?image({src:p.images[0].thumbnail}):pictures[0],price:Number(p.prices.price),available:p.is_in_stock&&p.is_purchasable,options,expected:p.variations.length,single:p.sold_individually,description:clean(p.short_description||p.description).split(/•|<br/)[0].slice(0,320)};
+ const pictures=[...new Set(p.images.map(image))];
+ const details=[...new Set([...paragraphs(p.short_description),...paragraphs(p.description)])];
+ const orientation=/vertical/i.test(p.name)?'Portrait':/horizontal/i.test(p.name)?'Landscape':'';
+ const popularity=p.average_rating&&+p.review_count>0?Number(p.average_rating):null;
+ return {id:p.id,slug:p.slug,name:clean(p.name),type:p.type,categories:p.categories.map(c=>c.slug),pictures,thumb:p.images[0]?.thumbnail?image({src:p.images[0].thumbnail}):pictures[0],price:Number(p.prices.price),available:p.is_in_stock&&p.is_purchasable,options,expected:p.variations.length,single:p.sold_individually,details,orientation,popularity,description:details[0]||p.name};
 });
 console.log('Catalog',catalog.length,'variants',variants.size,'mapped',catalog.reduce((s,p)=>s+p.options.length,0));
 console.log('Exceptions',catalog.filter(p=>p.options.length!==p.expected||!p.pictures.length).map(p=>p.slug));

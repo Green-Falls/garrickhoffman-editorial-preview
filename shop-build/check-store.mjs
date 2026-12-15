@@ -28,13 +28,30 @@ try{
    if(path==='/shop/products/'){
      const n=await page.locator('.s-card').count();
      console.log('Products',n);
-     assert.ok(n>0);
+     assert.ok(n>=144);
+     await page.locator('[name=scene]').selectOption('Mountains');
+     await page.locator('[name=size]').selectOption('12×16');
+     await page.locator('[name=limit]').selectOption('100');
+     const matched=page.locator('.s-card:visible');
+     assert.ok(await matched.count()>0);
+     assert.ok(await matched.evaluateAll(nodes=>nodes.every(n=>n.dataset.scene==='Mountains'&&JSON.parse(n.dataset.options).some(([s,c,p])=>s==='12×16'&&p<=10000))));
+     await page.locator('.clear').click();
+     assert.equal(await matched.count(),n);
      await page.locator('input[type=search]').fill('the ridge');
-     await page.locator('.s-controls select').selectOption('low');
+     await page.locator('select[name=sort]').selectOption('low');
      assert.ok(await page.locator('.s-card:visible').count()<n);
      assert.ok(await page.locator('.s-card:visible').count()>0);
    }
  }
+ await page.locator('.zoom').click();
+ assert.ok(await page.locator('#print-shop dialog').isVisible());
+ await page.keyboard.press('Escape');
+ await page.locator('#print-shop summary').first().click();
+ assert.match(await page.locator('.s-description').innerText(),/Hanging hardware/i);
+ await page.locator('.quick-size button').nth(1).click();
+ assert.equal(await page.locator('.s-price').textContent(),'$95.00');
+ assert.equal(await page.locator('.formats a').count(),2);
+ console.log('Verified filters, reset, zoom, full specifications, quick size and format links');
  const sel=page.locator('select[name=add-to-cart]');
  const v=await sel.locator('option:not([disabled])').nth(1).evaluate(o=>[o.value,Number(o.dataset.price)]);
  await sel.selectOption(v[0]);
