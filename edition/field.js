@@ -1,6 +1,7 @@
 // The production Formspree handler stays in charge when configured.
 for (const form of document.querySelectorAll('form[data-delivery="draft"]')) {
   const email=form.closest('.inquiry').querySelector('a[href^="mailto"]').href.slice(7);
+  form.querySelector('.draft-actions').hidden=false;
   const status=form.querySelector('[data-form-status]');
   const backup=form.querySelector('[data-note]');
   const say=text=>{status.hidden=false;status.textContent=text;};

@@ -27,12 +27,13 @@ try{
    if(overflow>1)errors.push(route+' overflow '+width+' by '+overflow);
   }
   if(route==='contact'||route==='weddings'){
+    assert.ok(await page.locator('.inquiry-direct a').isVisible(),route+' direct email');
     const draft=page.locator('[data-delivery=draft]');
     if(await draft.count()){
       await draft.locator('[name=name]').fill('Preview');
       await draft.locator('[name=email]').fill('preview@example.org');
       await draft.locator('[name=message]').fill('Test message');
-      await draft.locator('[data-copy-note]').click();
+      await draft.locator('[data-copy-note]').click({timeout:5000});
       await page.waitForFunction(()=>document.querySelector('[data-note]').value.includes('Test message'));
       assert.equal(await page.evaluate(()=>document.querySelector('[data-note]').value.includes('preview@example.org')),true);
     }

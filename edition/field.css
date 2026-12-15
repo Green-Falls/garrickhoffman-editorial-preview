@@ -120,3 +120,48 @@ main[data-page]{overflow-wrap:break-word}
 [data-page=contact] .contact-start{border:0}
 [data-page=contact] .inquiry{padding-bottom:clamp(40px,6vw,96px)}
 [data-page=contact] .form .draft-actions{justify-content:start}
+
+.inquiry-compact .inquiry-direct{display:block;margin-top:12px}
+.inquiry-direct a{font-size:16px}
+.inquiry .form :is(textarea,input,select){font-size:16px}
+.inquiry .form [data-copy-note]{font-size:16px}
+.inquiry .form .draft-actions button{min-height:52px}
+@media(max-width:420px){.inquiry .form .draft-actions button{flex:1 1 100%}}
+
+.inquiry .form .draft-actions[hidden]{display:none}
+
+@media(min-width:761px){
+ [data-page=home] .gh-cover>.frame img{object-position:50% 63%}
+ [data-page=outdoor-lifestyle] .gh-cover .frame img{object-position:50% 46%}
+ [data-page=outdoor-lifestyle] .hero-scrim{background:linear-gradient(#0d2223cc,transparent 30%),linear-gradient(68deg,#0d2223ed,transparent 70%)}
+ [data-page=outdoor-lifestyle] .hero-copy h1{font-size:clamp(44px,5.2vw,80px);max-width:12ch}
+ [data-page=outdoor-lifestyle] .hero-copy .lede{max-width:34ch}
+}
+[data-page=portfolio] .work-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,6vw,90px) 5%;margin-top:48px}
+[data-page=portfolio] .work-entry{border:0;padding:0;display:flex;flex-direction:column-reverse;gap:22px;align-items:start;justify-content:end}
+[data-page=portfolio] .work-entry .frame-link{width:100%}
+[data-page=portfolio] .work-entry .frame{aspect-ratio:5/4}
+[data-page=portfolio] .work-entry .frame img{object-position:50% 42%}
+[data-page=portfolio] .work-entry h2{font-size:clamp(34px,3vw,52px);margin-bottom:10px}
+[data-page=portfolio] .work-entry p{max-width:40ch;margin-bottom:6px}
+[data-page=portfolio] .work-entry .text-link{margin:0}
+[data-page=portfolio] .work-intro{padding-block:26px}
+[data-page=portfolio] .field-index{justify-content:start;gap:6px 28px;padding-block:22px}
+[data-page=portfolio] .field-link{font-size:16px}
+@media(max-width:760px){
+ [data-page=portfolio] .work-index{grid-template-columns:1fr;margin-top:28px}
+ [data-page=portfolio] .work-intro{padding-block:10px 20px}
+ [data-page=portfolio] .work-intro .lede{display:none}
+ [data-page=portfolio] .field-index{gap:2px 18px;padding-block:12px}
+ [data-page=portfolio] .field-index .field-link:after{display:none}
+ [data-page=portfolio] .field-index .field-link{text-decoration:underline;text-underline-offset:5px}
+ [data-page=outdoor-lifestyle] .gh-cover.gh-service{display:flex;flex-direction:column-reverse;height:auto;min-height:0;max-height:none;padding:0;background:#2c4a49}
+ [data-page=outdoor-lifestyle] .gh-cover .hero-scrim{display:none}
+ [data-page=outdoor-lifestyle] .gh-cover .hero-copy{padding:120px 0 36px;width:calc(100% - 40px)}
+ [data-page=outdoor-lifestyle] .gh-cover>.frame{position:relative;z-index:0;height:auto;aspect-ratio:1.24}
+ [data-page=outdoor-lifestyle] .gh-cover>.frame img{object-position:50% 54%}
+ [data-page=outdoor-lifestyle] .gh-cover .hero-copy .lede{font-size:17px}
+ [data-page=home] .gh-cover .hero-scrim{background:linear-gradient(#0d1919b8,#0d1919a8 39%,transparent 66%)}
+ [data-page=commercial] .gh-cover>.frame img{object-position:74% center}
+ [data-page=commercial] .gh-cover .hero-copy{width:calc(100% - 40px)}
+}

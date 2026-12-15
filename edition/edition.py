@@ -93,7 +93,7 @@ def home(s):
     brand=band(pair(textblock('On the job.','A firehouse in Norridgewock. A team at the Roux Institute. One of the perks of my job is getting to see where other people do theirs.',link('commercial','Commercial photography')),photo('norridgewock','58vw'),'field-wide'))
     people=band(pair(photo('coastal-portrait','40vw'),textblock('Portraits','At the shore, in your workshop or out with the dog. Let’s go somewhere you feel like yourself.',link('portraits','Plan a portrait session')),'field-narrow gh-portrait'),'field-paper')
     bio=s[s.index('<section class="gh-spread gh-about'):]
-    bio=replace_frame(bio,'garrick-portrait',photo('katahdin-summit'))
+
     more='<nav class="field-index" aria-label="More work">'+''.join(link(k,v) for k,v in [('editorial','Editorial'),('events','Events'),('video','Film'),('acting','Acting'),('shop','Prints')])+'</nav>'
     return opening+logos+amc+wed+brand+people+bio+more
 
@@ -101,24 +101,24 @@ def portraits(s):
     intro=s[s.index('<section class="gh-spread'):s.index('<div class="pair"')]
     intro=replace_frame(intro,'portland-head',photo('emily-drago'))
     intro=intro.replace('Bring your family, your partner or your dog. We can make a good picture without asking everybody to sit still.','A little direction helps. So does having something to do with your hands, even if it’s holding the dog’s leash.')
-    family=band(pair(textblock('There’s room for the dog.','Tell me where you take the kids on a Saturday morning. If they’d rather run than sit for a picture, we’ll go with them.'),photo('pennells','40vw'),'field-narrow')+grid(['ben-maternity','maddie-mae']),'field-olive')
+    family=band(pair(textblock('Bring the whole family.','Tell me where you take the kids on a Saturday morning. If they’d rather run than sit for a picture, we’ll go with them.'),photo('pennells','40vw'),'field-narrow')+grid(['ben-maternity','maddie-mae']),'field-olive')
     solo=band(pair(photo('jordyn'),textblock('The places you keep coming back to.','You probably have a photo of that lighthouse on your phone. When was the last time you were in it? For a senior portrait or a session on your own, bring me somewhere that means something to you.'))+grid(['isaiah','portland-head']))
     work=band(pair(textblock('A headshot with a little company.','I like a good headshot. I also like what happens when the person sitting next to you makes you laugh.',link('commercial','Photographs for your team')),photo('sarah-headshot'))+grid(['deb-headshot','idexx']),'field-paper')
-    return intro+family+solo+work+chapter('Where should we meet?','Send me a town, who’s coming and what the photographs are for. If you’re choosing between a few spots, tell me about them.',[('#inquiry','Ask about a session')])
+    return intro+family+solo+work
 
 def commercial(s):
     start=lead(s)+s[s.index('<div class="wrap"><ul class="logo-row'):s.index('<div class="feature">')]
     first=band(pair(photo('timberhp'),textblock('A day on the floor.','I want to see the work as it happens. Show me the tool everyone reaches for, the room where the day begins and the person who knows the place best.',link('maine-commercial-photographer','Planning a shoot in Maine')),'field-narrow')+photo('woodard-curran','90vw'))
-    second=band(pair(textblock('Smith &amp; Wilkinson','A portrait in the wood shop and a conversation on the way down the hall. I like having both when I’m introducing a team.'),photo('smith-wilkinson'))+photo('commercial-hallway','90vw'),'field-lake')
+    second=band(pair(textblock('Smith &amp; Wilkinson','A portrait at the table and a conversation on the way down the hall. I like having both when I’m introducing a team.'),photo('smith-wilkinson'))+photo('commercial-hallway','90vw'),'field-lake')
     third=band(pair(photo('commercial-lifespace'),textblock('People in their element.','A walk through a Lifespace community calls for a different pace from a group portrait at the Roux Institute. Where the pictures will run matters, too. A website banner and a staff profile need different compositions.'))+photo('roux','90vw'))
-    return start+first+second+third+chapter('Taking the work outside?','Two photographs from my FallFest assignment for the Appalachian Mountain Club appeared in the September 2024 issue of Down East.',[('work/appalachian-mountain-club','The AMC assignment'),('work/down-east','Read the story')])+s[s.index('<section class="chapter" aria-labelledby="faq-heading">'):]
+    return start.replace('sizes="100vw"','sizes="max(100vw, 133svh)"')+first+second+third+chapter('Taking the work outside?','Two photographs from my FallFest assignment for the Appalachian Mountain Club appeared in the September 2024 issue of Down East.',[('work/appalachian-mountain-club','The AMC assignment'),('work/down-east','Read the story')])+s[s.index('<section class="chapter" aria-labelledby="faq-heading">'):]
 
 def outdoor(s):
     hero=replace_frame(lead(s),'franc-ridge-081',photo('fallfest-kayak','100vw',True))
     return hero+band(pair(textblock('Kokadjo to Freeport','I’ve photographed Appalachian Mountain Club members on the trails and gravel roads around Medawisla Lodge and down on the coast at Wolfe’s Neck.',link('work/appalachian-mountain-club','See the three assignments')),photo('vast-bike'))+photo('fallfest-hikers','90vw'))+band(pair(photo('surfer'),textblock('A surfer, an ice fisherman and an island.','Three of my photographs placed in Appalachian Mountain Club contests. The first was an ice fisherman at Shawnee Peak in 2021. Coastal Mood took first in its category in 2022 and The Surfer of Hurricane Lee took second in 2023.'))+grid(['ice-fishing','coastal-mood']),'field-lake')+chapter('Maine to the White Mountains','I’m based in Maine and work on both sides of the New Hampshire line. Tell me where the crew is meeting and how you plan to use the photographs.',[('maine-outdoor-photographer','Maine assignments'),('new-hampshire-outdoor-photography','White Mountains')])
 
 guides={
- 'maine-wedding-photographer':('Planning a wedding in Maine','A few things worth talking through before the day gets away from us.','Who needs to be in the same picture?','When relatives are coming from all over, it might be years before everyone is in one place again. Make a short list of the groups you want together and pick someone who knows both sides of the family to help find them.','What if it rains?','Take a look around the venue for a porch or a room with window light. Tell me about the indoor plan as well as the outdoor one. It helps me picture where we can make portraits without keeping everyone waiting.','weddings','See wedding photographs','engagement-tree','allie-engagement'),
+ 'maine-wedding-photographer':('Planning a wedding in Maine','How to plan family portraits, make room for the weather and keep the day moving.','Who needs to be in the same picture?','When relatives are coming from all over, it might be years before everyone is in one place again. Make a short list of the groups you want together and pick someone who knows both sides of the family to help find them.','What if it rains?','Take a look around the venue for a porch or a room with window light. Tell me about the indoor plan as well as the outdoor one. It helps me picture where we can make portraits without keeping everyone waiting.','weddings','See wedding photographs','engagement-tree','allie-engagement'),
  'maine-commercial-photographer':('Planning a commercial shoot in Maine','From the Smith &amp; Wilkinson offices to an iBec gathering under the trees, the location is part of the brief.','Where will the images appear?','A horizontal homepage image needs room for a headline. A staff directory needs consistent portraits. Send a sample layout or a few screenshots so we can plan for the crops you actually need.','What should go in the brief?','Include the location, who will be there, access restrictions, timing and where you’ll publish the photographs. If an agency or partner will use them too, include that in the conversation about licensing.','commercial','View commercial work','commercial-hallway','ibec-camp'),
  'maine-outdoor-photographer':('Outdoor assignments in Maine','I photograph people hiking, biking and paddling for outdoor organizations and tourism teams.','Kokadjo or the coast?','At Medawisla Lodge in Kokadjo, I photographed FallFest on the water and in the woods. At Wolfe’s Neck in Freeport the story moved to the coast. Two of the FallFest pictures made it into Down East.','What makes a useful route plan?','Send the trailhead or boat launch, the distance and the activities you want covered. I’m especially interested in where we’ll meet the people whose day I’m photographing.','work/appalachian-mountain-club','See the assignments','maiden-cliff','wolfes-neck'),
  'new-hampshire-outdoor-photography':('White Mountains photography','I travel from Maine for photography assignments in New Hampshire’s White Mountains.','A winter day on the ridge','On a snow-covered ridge, a pair of skis or a bright jacket gives you a sense of the scale. For a mountain shoot I’d like to know as much about the people going up as the view at the top.','What if the summit is in the clouds?','Let’s talk about a lower route and which images you need most. A story about a day in the mountains can begin at the trailhead and carry on below the trees.','outdoor-lifestyle','Explore outdoor photography','white-mountains-winter','pierce-eisenhower')}
@@ -137,6 +137,7 @@ def revise(p,s):
         s=s.replace('<div class="wedding-questions',chapter('Before you pick a photographer','Ask to see a full wedding. Look for the moments between portraits, how the room looks after dark and the faces of the people in the back row. When you write, tell me what you’d love to see and ask for my wedding guide.',[('maine-wedding-photographer','Planning a wedding in Maine'),('#inquiry','Ask for the guide')])+'<div class="wedding-questions')
         return s.replace('I take my work seriously, even if I don’t take myself too seriously. I’ve been a professional photographer since 2017, and I’m fully insured.','I got my start photographing people for weekly papers in southern Maine. Weddings give me another excuse to keep an eye on the whole room, especially when everyone else is looking at the two of you. I’ve worked professionally since 2017 and I’m fully insured.')
     if p=='portfolio':
+        s=replace_frame(s,'franc-ridge-131',photo('katahdin-campfire'))
         s=s.replace('Outdoor lifestyle, weddings and commercial photographs. Choose a gallery to see more of the work.','From a cabin in Kokadjo to the middle of a wedding dance floor.')
         s=replace_frame(s,'fallfest-dock',photo('amc-cabin'))
         s=replace_frame(s,'concert-kse',photo('pride-parade'))
@@ -200,9 +201,10 @@ def inquiry(p,s):
         s=s.replace('value="Outdoor lifestyle" selected','value="Outdoor lifestyle"').replace('value="Something else">','value="Something else" selected>')
     s=s.replace('What do you have in mind?<select','Type of work<select')
     if 'data-delivery="unavailable"' in s:
-        s=s.replace('data-delivery="unavailable"','data-delivery="draft"')
+        s=s.replace('data-delivery="unavailable"','data-delivery="draft"').replace('Please use the email address above until online inquiries are connected.','Email me directly at the address above.')
+        s=s.replace('<noscript><p class="form-note">','<noscript><style>.form[data-delivery=draft]{display:none}</style><p class="form-note">')
         s=re.sub(r'<p class="form-note" id="form-note">.*?</p>', '<p class="form-note" id="form-note">Review and send in your email app, or copy your note and email me directly.</p>',s)
-        s=re.sub(r'<button type="submit" disabled>.*?</button>', '<div class="draft-actions span-all"><button type="submit">Open email draft</button><button type="button" data-copy-note>Copy note</button></div><textarea class="span-all" hidden readonly data-note aria-label="Your email draft"></textarea>',s)
+        s=re.sub(r'<button type="submit" disabled>.*?</button>', '<div class="draft-actions span-all" hidden><button type="submit">Open email draft</button><button type="button" data-copy-note>Copy note</button></div><textarea class="span-all" hidden readonly data-note aria-label="Your email draft"></textarea>',s)
     return s
 
 metadata={
@@ -282,3 +284,24 @@ for p,file in pages.items():
         if first:s=s.replace(first[0],eager(first),1)
     file.write_text(metadata_for_page(p,s))
 print('Edited',len(pages),'routes and prepared',len(new),'photographs')
+
+# Check the final, rewritten documents as well as the original Astro inputs.
+leads={}
+links=set()
+for key,f in pages.items():
+    body=f.read_text()
+    if public:assert '/garrickhoffman-editorial-preview/6.3/' not in body, key
+    if '<main' not in body:continue
+    assert body.count('<h1')==1,key
+    if 'data-delivery="draft"' in body:
+        assert 'data-copy-note' in body and 'type="submit" disabled' not in body,key
+    links.update(re.findall(r'<a [^>]*?href="([^"]+)"',body))
+    if key.startswith(('product','shop/','404')):continue
+    first=re.search('<img [^>]*?src="([^"]+)"',splitmain(body))
+    if not first or '/brand/' in first[1] or '/logos/' in first[1]:continue
+    name=re.sub(r'-\d+$','',first[1].split('/')[-1].split('.')[0]) if '/field/' in first[1] else first[1].split('/')[-1].split('.')[0]
+    assert name not in leads,(name,key,leads.get(name))
+    leads[name]=key
+for key in [*guides,'faq']:
+    assert base+'/'+key+'/' in links,key
+print('6.4 unique openings',len(leads),'regional and FAQ links present')
