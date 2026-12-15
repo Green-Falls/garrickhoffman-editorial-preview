@@ -139,3 +139,16 @@
 #print-shop button[data-swatch]:before{content:'';height:14px;width:14px;border:1px solid #888;background:#fff;flex-shrink:0}
 #print-shop button[data-swatch=black]:before{background:#171716}
 #print-shop .s-description summary{line-height:1.4}
+
+/* The tent stays in view at both ends of the responsive range. */
+#print-shop .scenery{background:#060b11}
+#print-shop .scenery>img{width:68%;left:auto;object-position:50% 96%}
+#print-shop .scenery:after{background:linear-gradient(90deg,#060b11 0%,#060b11 32%,rgba(6,11,17,.88) 39%,transparent 65%)}
+#print-shop .scenery .shell{min-height:clamp(500px,45vw,760px)}
+#print-shop .scenery .shell>div{max-width:min(43vw,490px)}
+@media(max-width:760px){
+ #print-shop .scenery>img{width:100%;object-position:50% 98%}
+ #print-shop .scenery:after{background:linear-gradient(180deg,#050a12b3 0%,#050a12a6 46%,transparent 78%)}
+ #print-shop .scenery .shell{align-items:flex-start;min-height:clamp(520px,124vw,650px);padding-bottom:175px}
+ #print-shop .scenery .shell>div{max-width:380px}
+}

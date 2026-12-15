@@ -1,4 +1,4 @@
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
@@ -79,13 +79,14 @@ function build(){
  }
  const grid=(list,feature=false)=>`<div class="s-grid${feature?' s-feature':''}">${list.map(card).join('')}</div>`;
  const collection=(list,title)=>({'@type':'CollectionPage',name:title,mainEntity:{'@type':'ItemList',itemListElement:list.map((p,i)=>({'@type':'ListItem',position:i+1,url:site+url(p),name:p.name}))}});
- const hero=products.find(p=>p.slug==='mount-washington-snowliage-canvas-print')||products[0];
- const home=readFileSync(join(root,'index.html'),'utf8');
- const landscape=home.match(/<picture\b[^>]*>[\s\S]*?<\/picture>/g)?.find(s=>s.includes('fallfest-dock'))?.replace(/fetchpriority="auto"/g,'fetchpriority="high"').replace(/loading="lazy"/g,'loading="eager"').replace(/sizes="[^"]*"/g,'sizes="100vw"');
- const opening=`<section class="s-hero scenery">${landscape||`<img src="${esc(hero.pictures[0])}" alt="${esc(hero.name)}">`}<div class="shell"><div><h1>Prints from<br>the trail</h1><p>Some of my favorite days in Maine and the White Mountains, ready for a spot on your wall.</p><a class="s-action" href="${base}/shop/products/">Shop all products <span aria-hidden="true">→</span></a></div></div></section>`;
+ const recent=new Set(products.slice(0,4).map(p=>p.name.split(' (')[0]));
+ const other=products.filter(p=>!recent.has(p.name.split(' (')[0])&&p.available&&p.categories.includes('canvas-prints'));
+ const hero=other.find(p=>p.slug==='maine-mood-at-pemaquid-point')||other[0];
+ assert.ok(hero,'Select a distinct featured print');
+ const opening=`<section class="s-hero scenery"><img src="${base}/images/katahdin-stars.webp" width="1200" height="1800" alt="The Milky Way above a glowing tent at Katahdin." fetchpriority="high"><div class="shell"><div><h1>Prints from<br>the trail</h1><p>Some of my favorite days in Maine and the White Mountains, ready for a spot on your wall.</p><a class="s-action" href="${base}/shop/products/">Shop all products <span aria-hidden="true">→</span></a></div></div></section>`;
  const themes=['Coast','Mountains','Lakes and rivers','Fields and farms'].filter(v=>products.some(p=>subject(p)===v));
  const editorial=`<nav class="scenes" aria-label="Shop by landscape"><div class="shell"><h2>Shop by landscape</h2>${themes.map(v=>`<a href="${base}/shop/products/?scene=${encodeURIComponent(v)}">${v} <span aria-hidden="true">→</span></a>`).join('')}</div></nav>`;
- const feature=`<section class="s-featured"><div class="shell"><a class="s-art" href="${base+url(hero)}"><img src="${esc(hero.pictures[0])}" alt="${esc(hero.name)}" loading="lazy"></a><div><h2>${esc(hero.name.split(' (')[0])}</h2><p>${esc(hero.description.split(/(?<=[.!?])\s/)[0])}</p><a class="s-action" href="${base+url(hero)}">View this print →</a></div></div></section>`;
+ const feature=`<section class="s-featured"><div class="shell"><a class="s-art" href="${base+url(hero)}"><img src="${esc(hero.pictures[0])}" alt="${esc(hero.name)}" loading="lazy"></a><div><h2>${esc(hero.name.split(' (')[0])}</h2><p>${hero.slug==='maine-mood-at-pemaquid-point'?'Pemaquid Point Lighthouse, Bristol, Maine. Choose a canvas or a framed photograph to bring a little of the coast home.':esc(hero.name)}</p><a class="s-action" href="${base+url(hero)}">View this print →</a></div></div></section>`;
  save('/shop/','Shop prints and photographs','Browse Garrick Hoffman’s framed photographs, canvas prints, accessories and licensed stock photos.',nav(null)+opening+editorial+`<section class="s-list shell"><div class="s-top"><h2>Recently added</h2><a class="s-link" href="${base}/shop/products/">All ${products.length} products →</a></div>${grid(products.slice(0,4),true)}</section>`+feature,collection(products.slice(0,4),'Shop'));
  for(const [key,title] of categories){
    const list=products.filter(p=>!key||p.categories.includes(key));
@@ -129,6 +130,18 @@ function build(){
    const dir=join(root,'shop',route);mkdirSync(dir,{recursive:true});
    writeFileSync(join(dir,'index.html'),`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Redirecting to ${route}</title><link rel="canonical" href="${target}"><meta http-equiv="refresh" content="0;url=${target}"></head><body><a href="${target}">Open the live ${route}</a></body></html>`)
  }
+ const leads=new Map();
+ for(const file of readdirSync(root,{recursive:true}).filter(f=>f.endsWith('index.html')&&!/^(product|product-category|shop\/products)\//.test(f))){
+   const main=readFileSync(join(root,file),'utf8').split('<main')[1]?.split('</main>')[0];
+   const photo=main?.match(/<img\b[^>]*\ssrc="([^"]+)"/)?.[1];
+   if(!photo||photo.includes('/brand/')||photo.includes('/logos/'))continue;
+   const key=photo.split('/').pop().split('.')[0];
+   assert.ok(!leads.has(key),`Repeated lead image ${key} in ${file} and ${leads.get(key)}`);
+   leads.set(key,file)
+ }
+ assert.equal(leads.get('katahdin-stars'),'shop/index.html');
+ assert.equal(leads.get('wrong-lanes-190'),'acting/index.html');
+ console.log('Unique opening photos:',leads.size);
  console.log('Shop routes:',pages,'Products:',products.length,'Options:',products.reduce((n,p)=>n+p.options.length,0));
 }
 build();

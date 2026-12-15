@@ -75,7 +75,7 @@
     "6.3/contact/index.html": "ffe19946b83f3e8ae6f4174a65f75c00e7214c88c985199466b4209661ed006d",
     "6.3/commercial/index.html": "c3755985005a58b04ccba465aeb39d5f92f315ee4786928b060dc54b294364b8",
     "6.3/blog/index.html": "9b6ea65d04404e0478eb75c5d6f06932465184e7f70cd28e43bac7c26b272606",
-    "6.3/acting/index.html": "8d2a11228118136df9e08b81e2b32b04916567e0363256aa8724f596bb88974c",
+    "6.3/acting/index.html": "050db0f1d98dd7c944f09e81d950f1e753b2323edfe63208748b70913fa160d9",
     "6.3/about/index.html": "6bbf5eef53b4679121eaec871d80fa3ad146171bd8a1dbc8293f7739da84e724",
     "6.3/work/kings-and-queens/index.html": "1e75af74e2ebb4d9f991518533eaf5646e5c3b6338480cc8e16a5af03f8953f6",
     "6.3/work/down-east/index.html": "19cf5aea77f10fbc77811c4916a057418495b842161d5e69d1c9be6d7eb2888f",
@@ -163,7 +163,9 @@
     "_astro/wrong-lanes-172.XrWZDhwD_ZTWGxM.webp": "dd17374fa3c74367110c82a2508bd21a309c5ae0a31df16c1cfc79bed5956b78",
     "_astro/wrong-lanes-172.XrWZDhwD_qgXRv.jpeg": "bc6823e976836885c327efc354c6ca4a159e1a90df56cfaa564e3da14a2fb138",
     "_astro/wrong-lanes-172.XrWZDhwD_wANbt.webp": "3b455d768f795ec22ad8827d01ed7384c99587c189e9d23c8d02b45a8f887d5e",
-    "6.3/_astro/Base.48426852a60a.css": "6056e316835757d40d6d54e560c3209c483cc5ca5f6059c0837a2c2b2bc1f1b5"
+    "6.3/_astro/Base.48426852a60a.css": "6056e316835757d40d6d54e560c3209c483cc5ca5f6059c0837a2c2b2bc1f1b5",
+    "6.3/images/katahdin-stars.webp": "56340810df3cd8aa00f84570a057929027672183ed39739eb370cd430a38566b",
+    "6.3/images/wrong-lanes-190.webp": "83829b98744c6a54f73fc794662369b59e795deb59f1aab56afc3d555e2535ea"
   },
   "internal_references_checked": 2135,
   "ridge_commit": "56d432e53a779dc3c0eb51b78f9142826f94ee37"

@@ -13,6 +13,12 @@ try{
    assert.equal(response.status(),200,path);
    await page.locator('#print-shop').waitFor({timeout:9000});
  };
+ for(const [route,photo] of [['/acting/','wrong-lanes-190'],['/about/','garrick-portrait'],['/shop/','katahdin-stars']]){
+   await page.goto(base+route,{waitUntil:'domcontentloaded'});
+   const img=page.locator('main img').first();
+   assert.ok((await img.getAttribute('src')).includes(photo));
+   await img.evaluate(el=>el.decode());
+ }
  for(const path of ['/shop/','/shop/products/','/product-category/stock-photos/','/product/the-ridge-framed-print-vertical/']){
    await open(path);
    for(const width of [320,390,834,1440]){
