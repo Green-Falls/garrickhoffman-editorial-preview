@@ -1,0 +1,82 @@
+#print-shop{--paper:#f2eee3;--pine:#2c4a49;--soil:#464739;--gold:#d9a62a;--black:#1c1d18;background:var(--paper);color:var(--black);font:400 17px/1.55 "Public Sans",sans-serif}
+#print-shop *{box-sizing:border-box;min-width:0}
+#print-shop :is(h1,h2,h3){font-family:"National Park",sans-serif;font-weight:500;letter-spacing:-.022em;line-height:1.07;margin:0;color:inherit;text-wrap:balance}
+#print-shop h1{font-size:clamp(44px,6.3vw,94px)}
+#print-shop h2{font-size:clamp(32px,4vw,60px)}
+#print-shop h3{font-size:clamp(22px,2vw,32px)}
+#print-shop a{color:inherit;text-decoration:none}
+#print-shop a:focus-visible,#print-shop :is(input,select,button):focus-visible{outline:3px solid currentColor;outline-offset:4px}
+#print-shop .shell{width:min(90%,1320px);margin-inline:auto}
+#print-shop .s-nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-block:12px;font-size:15px;font-weight:600}
+#print-shop .s-nav div{display:flex;gap:clamp(12px,2vw,32px);flex-wrap:wrap}
+#print-shop .s-nav a,.s-action{display:inline-flex;align-items:center;justify-content:center;min-height:46px}
+#print-shop .s-nav a:is(:hover,[aria-current]){text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:8px}
+#print-shop .s-nav .s-cart{gap:10px;color:var(--pine)}
+#print-shop .s-hero{background:var(--pine);color:var(--paper)}
+#print-shop .s-hero .shell,.s-item{display:grid;grid-template-columns:1fr 1.13fr;gap:6%;align-items:center;padding-block:clamp(42px,5vw,78px)}
+#print-shop .s-hero p{max-width:38ch;font-size:clamp(17px,1.45vw,22px);margin:24px 0 32px}
+#print-shop .s-action{padding:14px 24px;min-height:54px;background:var(--gold);color:var(--black);font:600 16px/1.35 "Public Sans",sans-serif;border:0;border-radius:0;cursor:pointer;gap:20px}
+#print-shop .s-action:hover{background:#efbc42}
+#print-shop .s-action:focus-visible{outline-color:var(--gold)}
+#print-shop .s-action:disabled{opacity:.55;cursor:default}
+#print-shop .s-art{background:#e9e3d6;display:block;overflow:hidden;position:relative}
+#print-shop .s-art img{display:block;width:100%;height:100%;object-fit:contain;background:white}
+#print-shop .s-hero .s-art{aspect-ratio:1.26}
+#print-shop .s-hero .s-art img{object-fit:cover}
+#print-shop .s-list{padding-block:clamp(48px,6vw,94px)}
+#print-shop .s-top{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+#print-shop .s-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:54px 30px}
+#print-shop .s-grid.s-feature{grid-template-columns:repeat(4,1fr)}
+#print-shop .s-card .s-art{aspect-ratio:1;margin-bottom:20px}
+#print-shop .s-card small{display:block;font-size:15px;margin:10px 0 0;color:var(--soil)}
+#print-shop .s-card:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+#print-shop .s-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:underline;text-underline-offset:5px;font-weight:600}
+#print-shop .s-foot{background:#e8e2d2;padding:50px 0}
+#print-shop .s-foot .shell{display:grid;grid-template-columns:1fr 1fr;gap:4vw}
+#print-shop .s-foot h2{font-size:36px}
+#print-shop .s-foot p{max-width:52ch;margin:14px 0}
+#print-shop .s-foot a{display:inline-flex;margin-right:20px}
+#print-shop .s-controls{display:flex;gap:16px;flex-wrap:wrap;align-items:end;margin:30px 0 16px}
+#print-shop :is(select,input){background:#fcfbf7;color:#1c1d18;padding:13px 14px;border:1px solid #686a5c;border-radius:0;min-height:50px;font:400 16px "Public Sans",sans-serif;width:100%;margin-top:6px}
+#print-shop label{font-size:15px;display:block;font-weight:600}
+#print-shop .s-controls label:first-child{flex:1 1 18rem}
+#print-shop .s-controls label:last-child{flex:0 1 15rem}
+#print-shop .s-count{margin:10px 0 32px;font-size:15px}
+#print-shop .s-item{grid-template-columns:1.16fr 1fr;align-items:start}
+#print-shop .s-item .s-art{aspect-ratio:1}
+#print-shop .s-info h1{font-size:clamp(38px,4.2vw,65px)}
+#print-shop .s-info p{max-width:50ch}
+#print-shop .s-choices{display:grid;grid-template-columns:1fr 108px;gap:16px;margin-top:22px}
+#print-shop .s-info .s-action{margin:20px 0 8px;width:100%}
+#print-shop .s-price{font-size:24px;font-weight:600;margin:20px 0}
+#print-shop .s-note{font-size:14px;color:var(--soil);margin:6px 0}
+#print-shop .s-thumbs{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+#print-shop .s-thumbs button{width:clamp(48px,7vw,80px);height:auto;aspect-ratio:1;background:white;cursor:pointer;padding:0;border:1px solid #a9a48c}
+#print-shop .s-thumbs img{width:100%;height:100%;object-fit:contain}
+#print-shop .s-thumbs [aria-pressed=true]{outline:2px solid var(--pine);outline-offset:2px}
+#print-shop [hidden]{display:none!important}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){#print-shop .s-card img{transition:transform .45s ease}#print-shop .s-card:hover img{transform:scale(1.025)}}
+@media(max-width:960px){#print-shop .s-grid,#print-shop .s-grid.s-feature{grid-template-columns:repeat(2,1fr);gap:36px 18px}}
+@media(max-width:760px){
+#print-shop .s-hero .shell,#print-shop .s-item,#print-shop .s-foot .shell{grid-template-columns:1fr;gap:28px}
+#print-shop .s-nav{font-size:14px;gap:2px}
+#print-shop .s-nav div{display:grid;grid-template-columns:auto auto auto;gap:0 14px}
+#print-shop .s-nav a{justify-content:start}
+#print-shop .s-nav .s-cart{margin-left:auto}
+#print-shop .s-hero p{margin:14px 0 20px}
+#print-shop .s-hero .s-art{aspect-ratio:1.32}
+#print-shop .s-grid{gap:30px 14px}
+#print-shop .s-card h3{font-size:21px;overflow-wrap:anywhere}
+#print-shop .s-card small{font-size:14px}
+#print-shop .s-controls label:last-child{flex:1 1 12rem}
+#print-shop .s-item{padding-top:18px}
+}
+@media(max-width:400px){#print-shop .s-nav div{grid-template-columns:auto auto}#print-shop .s-nav .s-cart{align-self:start}#print-shop .s-nav{flex-wrap:nowrap}}
+
+#print-shop .s-card{display:block}
+#print-shop .s-item .s-main{aspect-ratio:1}
+#print-shop .s-nav .s-cart svg{flex:none}
+#print-shop .s-card .s-art img{object-fit:contain}
+#print-shop .s-card .s-art{background:white}
+#print-shop .s-hero .s-art img{object-fit:contain;background:white}
+@media(max-width:760px){#print-shop .s-nav div{grid-template-columns:repeat(2,auto)}#print-shop .s-nav{flex-wrap:nowrap;align-items:start}}

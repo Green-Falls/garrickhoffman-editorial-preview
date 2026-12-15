@@ -46,6 +46,10 @@ jobs:
               shutil.copy2(source, dest)
           print('Applied reviewed pages from '+manifest['source_commit'])
           PY
+      - name: Build shop from live public WooCommerce product data
+        run: |
+          node shop-build/catalog.mjs
+          node shop-build/render.mjs dist/6.3 /garrickhoffman-editorial-preview/6.3
           python3 - <<'PY'
           import re
           from pathlib import Path
@@ -61,6 +65,15 @@ jobs:
           PY
           test -f dist/index.html
           test -f dist/weddings/index.html
+      - name: Validate the storefront before publishing
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          mkdir review
+          ln -s "$PWD/dist" review/garrickhoffman-editorial-preview
+          python3 -m http.server 4173 --directory review --bind 127.0.0.1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          node shop-build/check-store.mjs http://127.0.0.1:4173/garrickhoffman-editorial-preview/6.3
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
           path: dist
