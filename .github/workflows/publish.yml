@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: preview-pages
   cancel-in-progress: false
@@ -47,9 +48,28 @@ jobs:
           print('Applied reviewed pages from '+manifest['source_commit'])
           PY
       - name: Build shop from live public WooCommerce product data
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          node shop-build/catalog.mjs
-          node shop-build/render.mjs dist/6.3 /garrickhoffman-editorial-preview/6.3
+          if node shop-build/catalog.mjs; then
+            node shop-build/render.mjs dist/6.3 /garrickhoffman-editorial-preview/6.3
+          else
+            # Only an isolated wedding update may reuse a verified deployment.
+            previous=$(gh run list --workflow publish.yml --branch main --status success --limit 1 --json databaseId,headSha)
+            sha=$(jq -er '.[0].headSha' <<< "$previous")
+            run=$(jq -er '.[0].databaseId' <<< "$previous")
+            gh api "repos/$GITHUB_REPOSITORY/compare/$sha...$GITHUB_SHA" | jq -e '
+              .status=="ahead" and (.files|length)<300 and
+              all(.files[]; .status!="renamed" and .status!="removed" and
+                (.filename|test("^(overrides/6[.]3/(weddings/index[.]html|_astro/weddings[.][a-zA-Z0-9]+[.]css)|copy-update-manifest[.]json|shop-build/check-weddings[.]mjs|[.]github/workflows/publish[.]yml)$")))'
+            echo "::warning::Catalog unavailable. Retaining the storefront from successful run $run."
+            gh run download "$run" -n github-pages -D previous
+            mv dist verified
+            mkdir dist
+            tar -xf previous/artifact.tar -C dist
+            cp verified/6.3/weddings/index.html dist/6.3/weddings/
+            cp verified/6.3/_astro/weddings.*.css dist/6.3/_astro/
+          fi
           python3 - <<'PY'
           import re
           from pathlib import Path
