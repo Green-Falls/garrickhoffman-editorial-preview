@@ -55,7 +55,7 @@
     "work/kings-and-queens/index.html": "0d95822a9973db4b50ee5bc978a9f064de3d343eef14e5f411f81ae79bd799cb",
     "6.3/index.html": "a0fe7d4247554d9532a43c4fe7727ae1db2969fc614f53efa9f44a7365133c80",
     "6.3/404.html": "75345098c8b11d508e977b026d67af94742c3875b432275691091c84d1caf8ab",
-    "6.3/weddings/index.html": "a1f57252326d7345bd51ee1388d07bbae15bb6f48996391efeda448d6067ed6f",
+    "6.3/weddings/index.html": "a28773b7f74836014c9b6e8a35dfeb06804cf66345af950e9c7675256829ae52",
     "6.3/video/index.html": "5c72a37b56d869de27e3e49e672e15d904eaf351c4332d64aab54abfb65fc74c",
     "6.3/test/index.html": "df896e1a813109d5f400a55557efbd8fbbb337357136dda6da7a9b4bfea21c8e",
     "6.3/shop/index.html": "8d12ebcfc5ae3e5002a2378168b94ee4ef7b4bb7e3fe2462567a6ce54abb804b",
@@ -165,7 +165,8 @@
     "_astro/wrong-lanes-172.XrWZDhwD_wANbt.webp": "3b455d768f795ec22ad8827d01ed7384c99587c189e9d23c8d02b45a8f887d5e",
     "6.3/_astro/Base.48426852a60a.css": "6056e316835757d40d6d54e560c3209c483cc5ca5f6059c0837a2c2b2bc1f1b5",
     "6.3/images/katahdin-stars.webp": "56340810df3cd8aa00f84570a057929027672183ed39739eb370cd430a38566b",
-    "6.3/images/wrong-lanes-190.webp": "83829b98744c6a54f73fc794662369b59e795deb59f1aab56afc3d555e2535ea"
+    "6.3/images/wrong-lanes-190.webp": "83829b98744c6a54f73fc794662369b59e795deb59f1aab56afc3d555e2535ea",
+    "6.3/_astro/weddings.story01.css": "b00b2ae061e8ce2f909552bade98d7840c88b9f701fdeb69edc9518cd7f6bbb4"
   },
   "internal_references_checked": 2135,
   "ridge_commit": "56d432e53a779dc3c0eb51b78f9142826f94ee37"

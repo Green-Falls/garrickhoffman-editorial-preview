@@ -73,7 +73,14 @@ jobs:
           python3 -m http.server 4173 --directory review --bind 127.0.0.1 &
           server=$!
           trap 'kill "$server"' EXIT
+          node shop-build/check-weddings.mjs http://127.0.0.1:4173/garrickhoffman-editorial-preview/6.3
           node shop-build/check-store.mjs http://127.0.0.1:4173/garrickhoffman-editorial-preview/6.3
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: weddings-review
+          path: review-images/
+          retention-days: 2
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
           path: dist
