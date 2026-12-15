@@ -10,7 +10,7 @@ for (const form of document.querySelectorAll('form[data-delivery="draft"]')) {
     const subject=topic==='Something else'?'Photography inquiry':topic+' inquiry';
     const line=(k,label)=>fields.get(k)?label+': '+fields.get(k):'';
     const body=['Hi Garrick,','',String(fields.get('message')||'').trim(),'',
-      ...[line('Wedding date','Date'),line('Venue','Location'),line('name','From'),line('Email','Email'),line('Phone','Phone')].filter(Boolean)].join('\n');
+      ...[line('Wedding date','Date'),line('Venue','Location'),line('name','From'),line('email','Email'),line('Phone','Phone')].filter(Boolean)].join('\n');
     backup.value=body;
     return {body,url:'mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)};
   }

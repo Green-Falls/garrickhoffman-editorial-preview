@@ -18,6 +18,10 @@ try{
   assert.equal(await page.locator('h1').count(),1,route);
   for(const width of [390,834,1440,320]){
    await page.setViewportSize({width,height:width===390?844:900});
+   await page.evaluate(async()=>{
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    await Promise.all([...document.querySelectorAll('main img')].filter(i=>i.src.includes('127.0.0.1')).map(i=>i.decode()));
+   });
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
    if([390,1440].includes(width))await page.screenshot({path:'edition-review/'+(route||'home')+width+'.jpg',fullPage:true,quality:78});
    if(overflow>1)errors.push(route+' overflow '+width+' by '+overflow);
@@ -26,7 +30,7 @@ try{
     const draft=page.locator('[data-delivery=draft]');
     if(await draft.count()){
       await draft.locator('[name=name]').fill('Preview');
-      await draft.locator('[name=Email]').fill('preview@example.org');
+      await draft.locator('[name=email]').fill('preview@example.org');
       await draft.locator('[name=message]').fill('Test message');
       await draft.locator('[data-copy-note]').click();
       await page.waitForFunction(()=>document.querySelector('[data-note]').value.includes('Test message'));

@@ -107,3 +107,16 @@ main[data-page]{overflow-wrap:break-word}
  @keyframes field-enter{from{translate:0 15px;opacity:.82}}
 }
 @media(prefers-reduced-motion:reduce){.field-link:after{transition:none}}
+
+@media(min-width:761px){
+ [data-page=home] .gh-cover>.frame img{object-position:50% 59%}
+ [data-page=home] .gh-cover .hero-scrim{background:linear-gradient(#0c191a9c,transparent 28%),linear-gradient(90deg,#101918c9,transparent 78%)}
+}
+[data-page=home] .gh-intro h2{max-width:19ch;text-wrap:balance}
+[data-page=home] .gh-intro>div{min-width:0}
+[data-page=home] .gh-wedding .gh-three .frame{aspect-ratio:var(--photo-ratio)}
+[data-page=home] .gh-wedding .gh-three .frame img{object-fit:contain}
+[data-page=home] .gh-wedding .gh-three .frame:last-child{align-self:end;margin-bottom:4%}
+[data-page=contact] .contact-start{border:0}
+[data-page=contact] .inquiry{padding-bottom:clamp(40px,6vw,96px)}
+[data-page=contact] .form .draft-actions{justify-content:start}

@@ -85,7 +85,7 @@ def home(s):
     opening=opening.replace('Explore my work','View portfolio').replace('</a></div></section>','</a>'+link('contact','Get in touch')+'</div></section>')
     logos=re.search(r'<section class="names .*?</section>',s,re.S)[0]
     amc=s[s.index('<section class="gh-spread gh-outdoor'):s.index('<section class="gh-spread gh-wedding')]
-    amc=amc.replace('Outdoor adventure</h2>','Three trips with the<br>Appalachian Mountain Club</h2>').replace('The Appalachian Mountain Club has hired me three times. Twice they put me up in my own cabin.','Twice they put me up in my own cabin. I brought my camera along for the hikes, bike rides and paddles.').replace('The AMC story','Read the assignment')
+    amc=amc.replace('Outdoor adventure</h2>','Three trips with the Appalachian Mountain Club</h2>').replace('The Appalachian Mountain Club has hired me three times. Twice they put me up in my own cabin.','Twice they put me up in my own cabin. I brought my camera along for the hikes, bike rides and paddles.').replace('The AMC story','Read the assignment')
     amc=replace_frame(amc,'fallfest-cyclist',photo('fallfest-hikers','60vw'))
     wed=s[s.index('<section class="gh-spread gh-wedding'):s.index('<section class="gh-spread" aria-labelledby="portraits-heading')]
     wed=replace_frame(wed,'christina-wedding',photo('addie-engagement','30vw'))
@@ -115,7 +115,7 @@ def commercial(s):
 
 def outdoor(s):
     hero=replace_frame(lead(s),'franc-ridge-081',photo('fallfest-kayak','100vw',True))
-    return hero+band(pair(textblock('Kokadjo to Freeport','I’ve photographed Appalachian Mountain Club members on the trails and gravel roads around Medawisla Lodge and down on the coast at Wolfe’s Neck.',link('work/appalachian-mountain-club','See the three assignments')),photo('vast-bike'))+photo('fallfest-hikers','90vw'))+band(pair(photo('surfer'),textblock('A surfer, an ice fisherman and an island.','Three of my photographs placed in Appalachian Mountain Club contests. The first was an ice fisherman at Shawnee Peak in 2021. Coastal Mood took first in its category in 2022 and The Surfer of Hurricane Lee took second in 2023.'))+grid(['ice-fishing','coastal-mood']),'field-lake')+chapter('Where’s the trailhead?','I’m based in Maine and work on both sides of the New Hampshire line. Tell me where the crew is meeting and how you plan to use the photographs.',[('maine-outdoor-photographer','Maine assignments'),('new-hampshire-outdoor-photography','White Mountains')])
+    return hero+band(pair(textblock('Kokadjo to Freeport','I’ve photographed Appalachian Mountain Club members on the trails and gravel roads around Medawisla Lodge and down on the coast at Wolfe’s Neck.',link('work/appalachian-mountain-club','See the three assignments')),photo('vast-bike'))+photo('fallfest-hikers','90vw'))+band(pair(photo('surfer'),textblock('A surfer, an ice fisherman and an island.','Three of my photographs placed in Appalachian Mountain Club contests. The first was an ice fisherman at Shawnee Peak in 2021. Coastal Mood took first in its category in 2022 and The Surfer of Hurricane Lee took second in 2023.'))+grid(['ice-fishing','coastal-mood']),'field-lake')+chapter('Maine to the White Mountains','I’m based in Maine and work on both sides of the New Hampshire line. Tell me where the crew is meeting and how you plan to use the photographs.',[('maine-outdoor-photographer','Maine assignments'),('new-hampshire-outdoor-photography','White Mountains')])
 
 guides={
  'maine-wedding-photographer':('Planning a wedding in Maine','A few things worth talking through before the day gets away from us.','Who needs to be in the same picture?','When relatives are coming from all over, it might be years before everyone is in one place again. Make a short list of the groups you want together and pick someone who knows both sides of the family to help find them.','What if it rains?','Take a look around the venue for a porch or a room with window light. Tell me about the indoor plan as well as the outdoor one. It helps me picture where we can make portraits without keeping everyone waiting.','weddings','See wedding photographs','engagement-tree','allie-engagement'),
@@ -205,14 +205,64 @@ def inquiry(p,s):
         s=re.sub(r'<button type="submit" disabled>.*?</button>', '<div class="draft-actions span-all"><button type="submit">Open email draft</button><button type="button" data-copy-note>Copy note</button></div><textarea class="span-all" hidden readonly data-note aria-label="Your email draft"></textarea>',s)
     return s
 
+metadata={
+'portraits':('Maine portraits, families and headshots','Family portraits, senior pictures and professional headshots in Maine. Explore Garrick Hoffman’s portrait work and ask about a session.'),
+'maine-wedding-photographer':('Planning wedding photos in Maine','A Maine photographer’s advice on making time for family photographs, planning for rain and choosing a wedding photographer.'),
+'maine-commercial-photographer':('Planning a commercial photo shoot in Maine','Prepare a photography brief with locations, schedules, image formats and usage needs for a Maine brand or team.'),
+'maine-outdoor-photographer':('Planning an outdoor assignment in Maine','See how Garrick Hoffman photographed the Appalachian Mountain Club in Kokadjo and Freeport, and what to include in a route plan.'),
+'new-hampshire-outdoor-photography':('White Mountains photography in New Hampshire','Plan a winter photo assignment in the White Mountains with Garrick Hoffman. Discuss trailheads, alternate routes and the photographs your team needs.'),
+'journal':('Field notes and photography guides','Read Garrick Hoffman’s notes on planning a wedding, briefing a photographer and working in the White Mountains, alongside stories from published assignments.')}
+def metadata_for_page(p,s):
+    title,desc=metadata.get(p,(None,None))
+    if p.startswith('product/'):
+        product=re.search(r'<div class="s-description"><p>(.*?)</p>',s,re.S)
+        if product and plain(product[1]) in stories.values():
+            desc=plain(product[1])
+    if desc:
+        s=re.sub(r'(<meta (?:property|name)="(?:og:|twitter:)?description" content=")[^"]*"',lambda m:m[1]+html.escape(desc)+'"',s)
+    if title:
+        s=s.replace(re.search('<title>(.*?)</title>',s)[1],title+' | Garrick Hoffman')
+    if p.startswith(('product/','product-category/')):return s
+    site='https://www.garrickhoffman.com'
+    photos=[]
+    for match in re.findall(frame,splitmain(s),re.S):
+        image=re.search('<img [^>]*>',match)
+        if not image:continue
+        attrs=dict(re.findall(r'([a-z-]+)="([^"]*)"',image[0]))
+        url=attrs.get('data-fullres',attrs.get('src','')).replace(base+'/', '/',1) if public else attrs.get('data-fullres',attrs.get('src',''))
+        url=url.removeprefix('/garrickhoffman-editorial-preview')
+        if not url.startswith('/') or not attrs.get('alt'):continue
+        photos.append({'@type':'ImageObject','contentUrl':site+url,'description':html.unescape(attrs['alt']),'creator':{'@id':site+'/#garrick'}})
+    def update(obj):
+        if isinstance(obj,list):
+            for v in obj:update(v)
+        if not isinstance(obj,dict):return
+        if obj.get('@type')=='ImageGallery' and photos:obj['image']=photos
+        if obj.get('@type')=='Service' and desc:obj['description']=desc
+        if p=='shop' and obj.get('@type')=='ItemList':
+            items=re.findall('<a class="s-card"[^>]+href="[^"]*/product/([^/]+)/".*?<h3>(.*?)</h3>',splitmain(s),re.S)
+            obj['itemListElement']=[{'@type':'ListItem','position':idx,'url':site+'/product/'+slug+'/','name':plain(name)} for idx,(slug,name) in enumerate(items,1)]
+        for v in obj.values():update(v)
+    def schema(m):
+        obj=json.loads(m[2])
+        update(obj)
+        return m[1]+json.dumps(obj,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>'
+    return re.sub(r'(<script type="application/ld\+json"[^>]*>)(.*?)</script>',schema,s,flags=re.S)
+
+
 def nav(m):
     links=re.findall(r'<li\b.*?</li>',m[0],re.S)
     if len(links)!=9:return m[0]
     return m[0].split('<li')[0]+''.join(links[i] for i in (0,1,2,3,4,6,8)).replace('>Portfolio<','>All work<')+'</ul></nav>'
 
+if (root/'404.html').exists():
+    pages['404']=root/'404.html'
+    docs['404']=pages['404'].read_text().replace('/garrickhoffman-editorial-preview/6.3/',base+'/')
 for p,file in pages.items():
     s=docs[p]
-    if '<main' not in s:continue
+    if '<main' not in s:
+        file.write_text(s)
+        continue
     if 'id="print-shop"' in s:
         s=store(p,s)
     else:
@@ -230,5 +280,5 @@ for p,file in pages.items():
     if p in ['','portraits','commercial','outdoor-lifestyle',*guides]:
         first=re.search(r'<img [^>]+>',splitmain(s))
         if first:s=s.replace(first[0],eager(first),1)
-    file.write_text(s)
+    file.write_text(metadata_for_page(p,s))
 print('Edited',len(pages),'routes and prepared',len(new),'photographs')
