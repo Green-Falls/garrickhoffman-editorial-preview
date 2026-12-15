@@ -1,0 +1,109 @@
+/* Field edition. The photographs set the grid. */
+:root{--space64:clamp(56px,7.6vw,124px);--gap64:clamp(14px,2vw,34px);--paper64:#faf8f1}
+main[data-page]{overflow-wrap:break-word}
+.field-heading,.field-shell,.field-index{width:min(89%,1320px);margin-inline:auto}
+.field-heading{padding-block:var(--space64)}
+.field-heading h1,.field-text h2,.gh-portrait h1{font:500 clamp(42px,5vw,80px)/1.02 "National Park",sans-serif;letter-spacing:-.025em;text-wrap:balance;max-width:17ch;color:inherit;margin:0}
+.field-heading h1{font-size:clamp(46px,6.2vw,96px)}
+.field-heading p,.field-text p,.gh-portrait p{line-height:1.6;font-size:clamp(17px,1.37vw,21px);max-width:43ch;text-wrap:pretty;margin:1.2em 0 0}
+.field-band{padding-block:var(--space64);background:#f2eee3;color:#414334}
+.field-band+.field-band:not(.field-lake,.field-olive,.field-note,.field-paper){border-top:1px solid #46473930}
+.field-paper{background:var(--paper64)}
+.field-olive{background:#464739;color:#fbfaf5}
+.field-lake{background:#2c4a49;color:#fbfaf5}
+.field-shell{display:grid;gap:clamp(30px,5vw,88px)}
+.field-row,.field-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap64);align-items:center}
+.field-row{gap:7%}
+.field-wide{grid-template-columns: .8fr 1.32fr}
+.field-narrow{grid-template-columns: .87fr 1.13fr}
+.field-row>*{min-width:0}
+.field-row .field-text{max-width:490px;justify-self:center}
+.field-shell .frame,.gh-portrait .frame,.gh-wedding .frame{height:auto;aspect-ratio:var(--photo-ratio);width:100%;margin:0}
+.field-shell .frame img,.gh-portrait .frame img,.gh-wedding .frame img{object-fit:contain;transform:none}
+.field-shell>.frame{max-width:1160px;justify-self:center}
+.field-pair{align-items:center}
+.field-link,.field-text a{display:inline-flex;align-items:center;gap:12px;min-height:44px;font:600 16px/1.45 "Public Sans",sans-serif;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;margin:22px 22px 0 0}
+.field-link:after{content:'→';transition:transform .32s ease}
+.field-link:hover:after{transform:translateX(5px)}
+.field-note{background:#e8e2d3}
+.field-note .field-text{max-width:960px;margin:auto;text-align:center}
+.field-note h2{margin:auto;max-width:23ch;font-size:clamp(36px,4vw,66px)}
+.field-note p{margin-inline:auto;max-width:58ch}
+.field-index{display:flex;flex-wrap:wrap;justify-content:center;gap:8px clamp(20px,3vw,50px);padding-block:clamp(25px,4vw,76px);border-block:1px solid #46473955}
+.field-index .field-link,.footer-bottom nav .field-link{margin:0;border:0}
+.field-index .field-link{font-size:clamp(17px,1.6vw,24px)}
+.footer-bottom nav .field-link{font:inherit}
+.footer-bottom .field-link:after{display:none}
+.field-index+.work-index .work-entry:first-child{border:0}
+[data-page=home] .gh-cover{min-height:clamp(640px,92svh,1050px);padding-bottom:80px}
+[data-page=home] .hero-copy h1{font-size:clamp(50px,6.3vw,106px);line-height:1;letter-spacing:-.035em;margin-bottom:22px}
+[data-page=home] .hero-copy .lede{max-width:39ch;line-height:1.48;margin-bottom:26px;text-wrap:balance}
+[data-page=home] .hero-copy .field-link{color:white;margin:0 0 0 28px;vertical-align:middle}
+[data-page=home] .gh-intro h2{font-size:clamp(38px,4.2vw,70px);max-width:17ch}
+[data-page=home] .gh-intro>div{flex:0 1 440px}
+[data-page=home] .gh-intro{gap:4vw}
+[data-page=home] .gh-pair{grid-template-columns:1.75fr 1fr}
+[data-page=home] .gh-portrait{max-width:1000px}
+[data-page=home] .gh-about{padding-block:var(--space64)}
+[data-page=home] .gh-review{padding-block:var(--space64)}
+[data-page=home] .gh-review blockquote{font-size:clamp(32px,4vw,62px);max-width:26ch;margin-inline:auto;text-wrap:balance}
+[data-page=home] .gh-cover .hero-scrim{background:linear-gradient(#0e1c1c9c,transparent 32%),linear-gradient(80deg,#101918bc,transparent 77%)}
+[data-page=outdoor-lifestyle] .gh-cover .frame img{object-fit:cover;object-position:50% 53%}
+[data-page=outdoor-lifestyle] .hero-scrim{background:linear-gradient(#12262698,transparent 26%),linear-gradient(65deg,#102422e0,transparent 70%)}
+[data-page=portraits]>.gh-spread{padding-block:clamp(28px,4vw,76px)}
+[data-page=portraits] .gh-portrait .frame{max-width:480px;justify-self:center}
+[data-page=portraits] .gh-portrait .button{margin-top:24px}
+[data-page=portraits] .gh-portrait{max-width:1160px}
+[data-page=portfolio] .work-intro{padding-bottom:32px}
+[data-page=portfolio] .work-entry{padding-block:clamp(32px,4vw,82px)}
+.contact-start{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:clamp(34px,4vw,78px);border-bottom:1px solid #46473955}
+.contact-start a{font-size:21px;color:inherit;text-underline-offset:6px}
+[data-page=contact] .inquiry{padding-top:clamp(32px,4vw,74px);margin-top:0}
+[data-page=contact] .inquiry-grid{width:min(89%,1320px)}
+.inquiry-direct{overflow-wrap:anywhere}
+.inquiry .form{gap:20px 18px}
+.inquiry .form .draft-actions{display:flex;gap:12px;flex-wrap:wrap}
+.inquiry .form .draft-actions button{min-width:0;min-height:48px;padding:12px 20px;cursor:pointer;font-weight:600}
+.inquiry button[data-copy-note]{background:transparent;color:inherit;border:1px solid currentColor}
+.form [data-note][hidden]{display:none}
+.form [data-note]{min-height:160px}
+.inquiry .form .form-note{font-size:15px;line-height:1.5;color:inherit;margin:0}
+.inquiry .form .form-status{color:inherit}
+#print-shop .s-card small{line-height:1.5}
+#print-shop .s-description>p:first-child{font-size:18px;line-height:1.6}
+@media(min-width:761px) and (max-width:1050px){
+ .gh-wedding .gh-three{gap:4%;grid-template-columns:1fr 1.24fr 1fr}
+ .field-text h2,.gh-portrait h1{font-size:39px}
+ .inquiry .inquiry-grid{gap:32px;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)}
+}
+@media(max-width:760px){
+ .field-heading,.field-shell,.field-index{width:calc(100% - 40px)}
+ .field-row{grid-template-columns:1fr;gap:30px}
+ .field-row .field-text{justify-self:start}
+ .field-text h2,.gh-portrait h1{font-size:clamp(36px,9.8vw,50px)}
+ .field-pair{gap:10px}
+ .field-index{justify-content:start;gap:4px 20px}
+ .field-index .field-link{font-size:16px}
+ .field-note .field-text{text-align:left}
+ .field-note .field-link{display:flex;width:fit-content;margin:12px 0 0}
+ [data-page=home] .gh-cover{min-height:clamp(610px,87svh,860px);padding-bottom:32px}
+ [data-page=home] .hero-copy{width:calc(100% - 40px);padding-top:clamp(112px,15svh,150px)}
+ [data-page=home] .hero-copy h1{font-size:clamp(31px,9.8vw,58px);margin-bottom:16px}
+ [data-page=home] .hero-copy .lede{font-size:17px;max-width:34ch;margin-bottom:18px}
+ [data-page=home] .hero-copy .button{width:auto;padding:12px 16px}
+ [data-page=home] .hero-copy .field-link{margin-left:14px;font-size:15px;gap:6px}
+ [data-page=home] .gh-cover .hero-scrim,[data-page=outdoor-lifestyle] .hero-scrim{background:linear-gradient(#101e20ad,#101e209c 34%,transparent 68%)}
+ [data-page=home] .gh-intro>div{flex:auto}
+ [data-page=home] .gh-pair{grid-template-columns:1fr}
+ [data-page=home] .gh-wedding .gh-three{gap:24px;grid-template-columns:1fr 1fr}
+ [data-page=home] .gh-wedding .gh-three>div:not(.frame){grid-column:1/-1;grid-row:1}
+ [data-page=home] .gh-wedding .frame{grid-row:2}
+ [data-page=portraits] .gh-portrait .frame{grid-row:auto;max-width:430px}
+ .inquiry .form .draft-actions button{width:auto}
+ .footer-bottom nav{column-gap:18px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .field-visible{animation:field-enter .74s cubic-bezier(.2,.7,.25,1) both}
+ @keyframes field-enter{from{translate:0 15px;opacity:.82}}
+}
+@media(prefers-reduced-motion:reduce){.field-link:after{transition:none}}

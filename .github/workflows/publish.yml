@@ -61,7 +61,7 @@ jobs:
             gh api "repos/$GITHUB_REPOSITORY/compare/$sha...$GITHUB_SHA" | jq -e '
               .status=="ahead" and (.files|length)<300 and
               all(.files[]; .status!="renamed" and .status!="removed" and
-                (.filename|test("^(overrides/6[.]3/(index[.]html|weddings/index[.]html|_astro/(Base|weddings)[.][a-zA-Z0-9]+[.]css)|copy-update-manifest[.]json|shop-build/check-(weddings|photos)[.]mjs|[.]github/workflows/publish[.]yml)$")))'
+                (.filename|test("^(edition/[a-z0-9.-]+|overrides/6[.]3/(index[.]html|weddings/index[.]html|_astro/(Base|weddings)[.][a-zA-Z0-9]+[.]css)|copy-update-manifest[.]json|shop-build/check-(weddings|photos)[.]mjs|[.]github/workflows/publish[.]yml)$")))'
             echo "::warning::Catalog unavailable. Retaining the storefront from successful run $run."
             gh run download "$run" -n github-pages -D previous
             mv dist verified
@@ -87,6 +87,10 @@ jobs:
           PY
           test -f dist/index.html
           test -f dist/weddings/index.html
+      - name: Compose the separate 6.4 edition
+        run: |
+          python3 -m pip install Pillow==11.3.0
+          python3 edition/edition.py public
       - name: Validate the storefront before publishing
         run: |
           npm install --no-save --ignore-scripts playwright@1.57.0
@@ -95,6 +99,10 @@ jobs:
           python3 -m http.server 4173 --directory review --bind 127.0.0.1 &
           server=$!
           trap 'kill "$server"' EXIT
+          node edition/review.mjs http://127.0.0.1:4173/garrickhoffman-editorial-preview/6.4
+          node shop-build/check-photos.mjs dist/6.4 http://127.0.0.1:4173/garrickhoffman-editorial-preview/6.4
+          node shop-build/check-store.mjs http://127.0.0.1:4173/garrickhoffman-editorial-preview/6.4
+          node shop-build/check-weddings.mjs http://127.0.0.1:4173/garrickhoffman-editorial-preview/6.4
           node shop-build/check-photos.mjs dist/6.3 http://127.0.0.1:4173/garrickhoffman-editorial-preview/6.3
           node shop-build/check-weddings.mjs http://127.0.0.1:4173/garrickhoffman-editorial-preview/6.3
           node shop-build/check-store.mjs http://127.0.0.1:4173/garrickhoffman-editorial-preview/6.3
@@ -104,6 +112,12 @@ jobs:
           name: weddings-review
           path: review-images/
           retention-days: 2
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: edition-review
+          path: edition-review/
+          retention-days: 3
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
           path: dist
