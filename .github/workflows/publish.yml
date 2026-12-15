@@ -54,19 +54,21 @@ jobs:
           if node shop-build/catalog.mjs; then
             node shop-build/render.mjs dist/6.3 /garrickhoffman-editorial-preview/6.3
           else
-            # Only an isolated wedding update may reuse a verified deployment.
+            # Only an isolated presentation update may reuse a verified deployment.
             previous=$(gh run list --workflow publish.yml --branch main --status success --limit 1 --json databaseId,headSha)
             sha=$(jq -er '.[0].headSha' <<< "$previous")
             run=$(jq -er '.[0].databaseId' <<< "$previous")
             gh api "repos/$GITHUB_REPOSITORY/compare/$sha...$GITHUB_SHA" | jq -e '
               .status=="ahead" and (.files|length)<300 and
               all(.files[]; .status!="renamed" and .status!="removed" and
-                (.filename|test("^(overrides/6[.]3/(weddings/index[.]html|_astro/weddings[.][a-zA-Z0-9]+[.]css)|copy-update-manifest[.]json|shop-build/check-weddings[.]mjs|[.]github/workflows/publish[.]yml)$")))'
+                (.filename|test("^(overrides/6[.]3/(index[.]html|weddings/index[.]html|_astro/(Base|weddings)[.][a-zA-Z0-9]+[.]css)|copy-update-manifest[.]json|shop-build/check-(weddings|photos)[.]mjs|[.]github/workflows/publish[.]yml)$")))'
             echo "::warning::Catalog unavailable. Retaining the storefront from successful run $run."
             gh run download "$run" -n github-pages -D previous
             mv dist verified
             mkdir dist
             tar -xf previous/artifact.tar -C dist
+            cp verified/6.3/index.html dist/6.3/
+            cp verified/6.3/_astro/Base.*.css dist/6.3/_astro/
             cp verified/6.3/weddings/index.html dist/6.3/weddings/
             cp verified/6.3/_astro/weddings.*.css dist/6.3/_astro/
           fi
@@ -75,9 +77,9 @@ jobs:
           from pathlib import Path
           errors=set()
           for page in Path('dist/6.3').rglob('*.html'):
-              # Version the shared CSS so updated navigation reaches returning reviewers.
+              # Refresh the shared stylesheet on existing and restored pages.
               html = page.read_text()
-              html = re.sub(r'(/6\.3/_astro/Base\.[\w-]+\.css)"',r'\1?v=menu-420"',html)
+              html = re.sub(r'(/6\.3/_astro/Base\.[\w-]+\.css)(?:\?v=[\w-]+)?"',r'\1?v=square-63"',html)
               page.write_text(html)
               for url in re.findall(r'/garrickhoffman-editorial-preview/([^"\s?#,]+)',page.read_text()):
                   if not (Path('dist')/url).exists(): errors.add(url)
@@ -93,6 +95,7 @@ jobs:
           python3 -m http.server 4173 --directory review --bind 127.0.0.1 &
           server=$!
           trap 'kill "$server"' EXIT
+          node shop-build/check-photos.mjs dist/6.3 http://127.0.0.1:4173/garrickhoffman-editorial-preview/6.3
           node shop-build/check-weddings.mjs http://127.0.0.1:4173/garrickhoffman-editorial-preview/6.3
           node shop-build/check-store.mjs http://127.0.0.1:4173/garrickhoffman-editorial-preview/6.3
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
