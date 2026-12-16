@@ -25,6 +25,17 @@ try {
       await page.setViewportSize({width,height:900});
       const result = await page.evaluate(() => {
         const problems = [];
+        const footer=document.querySelector('.footer-email');
+        if (footer && (footer.querySelector('button') || !footer.querySelector('a[href^="mailto:"]'))) problems.push('Footer should contain a direct email link only');
+        const hero=document.querySelector('.gh-cover[aria-labelledby="home-title"]');
+        if (hero) {
+          const edge=getComputedStyle(hero,'::after');
+          const lower=getComputedStyle(document.querySelector('.gh-outdoor .gh-edge'));
+          if (!edge.clipPath.startsWith('polygon(') || edge.content==='none' || edge.clipPath!==lower.clipPath ||
+              edge.backgroundColor!==getComputedStyle(document.querySelector('.gh-clients')).backgroundColor ||
+              lower.backgroundColor!==getComputedStyle(document.querySelector('.gh-wedding')).backgroundColor)
+            problems.push('Homepage ridgelines do not match the adjoining sections');
+        }
         const photos = [...document.querySelectorAll('img,video,svg image')];
         const seen = new Set();
         const edges = [...document.querySelectorAll('.gh-edge')].map(el=>el.getBoundingClientRect());

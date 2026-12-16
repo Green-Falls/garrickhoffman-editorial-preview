@@ -79,7 +79,9 @@ jobs:
           for page in Path('dist/6.3').rglob('*.html'):
               # Refresh the shared stylesheet on existing and restored pages.
               html = page.read_text()
-              html = re.sub(r'(/6\.3/_astro/Base\.[\w-]+\.css)(?:\?v=[\w-]+)?"',r'\1?v=square-63"',html)
+              html = re.sub(r'<button[^>]*data-copy-email[^>]*>.*?</button>\s*(?:<span[^>]*data-copy-status[^>]*></span>)?', '', html, flags=re.S)
+              assert 'data-copy-email' not in html, page
+              html = re.sub(r'(/6\.3/_astro/Base\.[\w-]+\.css)(?:\?v=[\w-]+)?"',r'\1?v=ridge-footer-1"',html)
               page.write_text(html)
               for url in re.findall(r'/garrickhoffman-editorial-preview/([^"\s?#,]+)',page.read_text()):
                   if not (Path('dist')/url).exists(): errors.add(url)
@@ -155,6 +157,7 @@ jobs:
             for (const slug of ['', 'contact/', 'outdoor-lifestyle/', 'portraits/', 'weddings/', 'shop/']) {
               const check=await page.goto(base64+slug+'?review='+process.env.GITHUB_SHA,{waitUntil:'domcontentloaded'});
               assert.equal(check.status(),200);
+              assert.equal(await page.locator('.footer-email button').count(),0);
               await page.locator('main[data-page]').waitFor({timeout:9000});
               assert.equal(await page.locator('main h1').count(),1);
               assert.equal(await page.locator('a[href*="/6.3/"]').count(),0);
@@ -165,6 +168,8 @@ jobs:
               const url = 'https://green-falls.github.io/garrickhoffman-editorial-preview/6.3/' + route + '?review=' + process.env.GITHUB_SHA;
               const response = await page.goto(url, {waitUntil:'domcontentloaded'});
               assert.equal(response.status(),200);
+              assert.equal(await page.locator('.footer-email button').count(),0);
+              assert.equal(await page.locator('.footer-email a[href^="mailto:"]').count(),1);
               for (const width of [390, 834, 1440]) {
                 await page.setViewportSize({width,height:900});
                 const image = page.locator('.gh-portrait .frame img');
