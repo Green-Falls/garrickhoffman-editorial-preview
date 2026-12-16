@@ -8,7 +8,7 @@ try{
  const page=await browser.newPage({hasTouch:true,reducedMotion:'reduce'});
  const errors=[];
  page.on('pageerror',e=>errors.push(String(e)));
- await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:4173/')?r.continue():r.abort());
+ await page.route('**/*',r=>(r.request().url().startsWith('http://127.0.0.1:4173/') || (r.request().resourceType()==='image' && r.request().url().startsWith('https://www.garrickhoffman.com/wp-content/uploads/')))?r.continue():r.abort());
  for(const route of ['','portraits','commercial','outdoor-lifestyle','contact','portfolio','weddings','maine-wedding-photographer','product/the-ridge-framed-print-vertical','about','journal','events','editorial','video','acting','shop']){
   await page.goto(base+'/'+(route?route+'/':''));
   await page.evaluate(async()=>{
@@ -37,8 +37,14 @@ try{
     await Promise.all([...document.querySelectorAll('main img')].filter(i=>i.src.includes('127.0.0.1')).map(i=>i.decode()));
    });
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
-   if([390,1440].includes(width)||(route==='weddings'&&width===320))await page.screenshot({path:'edition-review/'+(route||'home').replaceAll('/','_')+width+'.jpg',fullPage:true,quality:78});
+   if([390,1440].includes(width)||(['weddings','shop','product/the-ridge-framed-print-vertical'].includes(route)&&width===320))await page.screenshot({path:'edition-review/'+(route||'home').replaceAll('/','_')+width+'.jpg',fullPage:true,quality:78});
    if(overflow>1)errors.push(route+' overflow '+width+' by '+overflow);
+  }
+  if(route==='weddings'){
+    await page.setViewportSize({width:390,height:844});
+    await page.locator('.voice').scrollIntoViewIfNeeded();
+    await page.screenshot({path:'edition-review/quote-phone.jpg'});
+    await page.evaluate(()=>window.scrollTo(0,0));
   }
   if(route==='contact'||route==='weddings'){
     assert.ok(await page.locator('.inquiry-direct a').isVisible(),route+' direct email');
@@ -67,9 +73,12 @@ try{
   await page.locator('[data-nav]').waitFor({state:'hidden'});
   await tap('[data-grid]');
   assert.equal(await page.locator('.shot-link').count(),28);
+  if(width===390)await page.screenshot({path:'edition-review/index-phone.jpg'});
+  assert.ok(await page.locator('.shot-link').first().evaluate(el=>el.clientWidth>=44&&el.clientHeight>=44));
   await tap('.shot-link');
   await page.locator('dialog.viewer[open]').waitFor();
   assert.equal(await page.locator('.viewer-index').innerText(),'1 of 28');
+  if(width===390){await page.locator('.viewer-stage img').evaluate(i=>i.decode());await page.screenshot({path:'edition-review/viewer-phone.jpg'})}
   await page.locator('.viewer-stage img').evaluate(el=>{
    const send=(kind,x)=>{const event=new Event(kind);Object.assign(event,{touches:kind==='touchend'?[]:[{clientX:x,clientY:200}],changedTouches:[{clientX:x,clientY:200}]});el.dispatchEvent(event)};
    send('touchstart',260);send('touchend',50);
@@ -93,6 +102,10 @@ try{
  await tap('.project-request');
  assert.equal(await page.locator('[name=Work]').inputValue(),'Commercial');
  await go('product/the-ridge-framed-print-vertical');
+ await tap('.shop-browse');
+ assert.ok(await page.locator('#print-categories').isVisible());
+ await tap('.shop-browse');
+ assert.ok(await page.locator('#print-categories').isHidden());
  await tap('.save-print');
  await go('shop');await tap('.saved-open');
  assert.equal(await page.locator('.pick').count(),1);

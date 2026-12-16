@@ -81,6 +81,21 @@ function inquiry(){
 }
 function shop(){
  const open=$('.saved-open');if(!open)return;
+ const nav=open.closest('.s-nav'),categories=$('div',nav);
+ const narrow=matchMedia('(max-width: 900px)');
+ const browse=create('button','shop-browse','Browse');
+ categories.id='print-categories';
+ browse.setAttribute('aria-controls',categories.id);
+ nav.prepend(browse);
+ const expand=on=>{
+   categories.hidden=narrow.matches&&!on;
+   browse.hidden=!narrow.matches;
+   browse.setAttribute('aria-expanded',String(on));
+ };
+ expand(false);
+ browse.addEventListener('click',()=>expand(categories.hidden));
+ narrow.addEventListener('change',()=>expand(false));
+ nav.addEventListener('keydown',e=>{if(narrow.matches&&e.key==='Escape'){expand(false);browse.focus()}});
  const key='gh-saved-prints-v1',save=$('.save-print'),url=location.pathname;
  let collection=[];
  const {node,grid}=panel('Saved prints','print-panel');

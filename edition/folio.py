@@ -52,8 +52,8 @@ def wedding(s):
             tracks.append(w/h)
         return '<div class="folio-spread '+classes+'" style="--tracks:'+' '.join(f'{r:.6f}fr' for r in tracks)+'">'+''.join(photo(i,round(r/sum(tracks)*96)) for i,r in zip(ids,tracks))+'</div>'
     hero=s[:s.index('</section>')+10]
-    hero=hero.replace('Check my date','Ask about your date').replace('</a></div>','</a></div>')
-    hero=hero.replace('Ask about your date</a>','Ask about your date</a>'+link('#inquiry','Request the guide','folio-link guide-request'))
+    hero=hero.replace('Check my date','Check your date')
+    hero=hero.replace('Check your date</a>','Check your date</a>'+link('#inquiry','Request the guide','folio-link guide-request'))
     guide=jumps([('morning','Getting ready'),('shore','The ceremony'),('outside','Portraits'),('party','After dark'),('questions','Booking')])
     morning=f"""<section class="folio-wrap morning" id="morning">
       <div class="doorway">{photo(2,37)}<div><h2>Who’s coming?</h2>
@@ -180,6 +180,7 @@ def update(s,p):
             data=json.loads(m[2]);revise(data)
             return m[1]+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>'
         s=re.sub(r'(<script type="application/ld\+json"[^>]*>)(.*?)</script>',schema,s,flags=re.S)
+        s=s.replace("Wedding photography in Maine and beyond, with Garrick Hoffman's friendly approach and a portfolio of the people, places and moments that make each day its own.",'Explore weddings in Maine, ask about elopements in Vermont or the White Mountains, and request Garrick Hoffman’s wedding guide.')
         s=s.replace('Wedding photography in Maine and beyond, with Garrick Hoffman&#39;s friendly approach and a portfolio of the people, places and moments that make each day its own.','Explore weddings in Maine, ask about elopements in Vermont or the White Mountains, and request Garrick Hoffman’s wedding guide.')
     return s
 for file in root.rglob('*.html'):
