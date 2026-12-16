@@ -12,7 +12,8 @@ try {
       await Promise.all([...document.querySelectorAll('#weddings img')].map(img=>{img.loading='eager';return img.decode()}));
     });
     await page.screenshot({path:'review-images/wedding-'+width+'.jpg',fullPage:true,quality:82});
-    assert.equal(await page.locator('#weddings img').count(),14);
+    const expanded=await page.locator('main[data-page="weddings"]').count();
+    assert.equal(await page.locator('#weddings img').count(),expanded?30:14);
     assert.equal(await page.locator('#inquiry').count(),1);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.ok(await page.locator('#weddings .frame, #weddings picture, #weddings img').evaluateAll(nodes=>nodes.every(el=>{
@@ -20,7 +21,7 @@ try {
       return s.clipPath==='none' && s.maskImage==='none' && s.borderRadius==='0px';
     })));
     const photos=page.locator('#weddings [data-album] img');
-    assert.equal(await photos.count(),12);
+    assert.equal(await photos.count(),expanded?28:12);
     assert.ok(await photos.evaluateAll(images=>images.every(img=>img.width>0 && Math.abs(img.width/img.height-img.naturalWidth/img.naturalHeight)<.02)));
     await photos.first().press('Enter');
     await page.locator('dialog[open]').waitFor({timeout:4000});

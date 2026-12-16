@@ -38,8 +38,50 @@ new={
   "allie-engagement": "Two cocktails on a table in warm light.",
   "addie-engagement": "Boots and a floral hem in the bright sun."
 }
+new.update({
+  "noni": "A girl in a flower crown looking up into the sunlight.",
+  "baptism": "A woman holds a child in a white gown inside a church.",
+  "franc-ridge-106": "Three hikers stop on the rocks above the trees on Franconia Ridge.",
+  "cowboy": "A rider in a cowboy hat on horseback on a city street.",
+  "shora": "A woman in black stands behind a table in a dimly lit room.",
+  "blue-star": "A Blue Star CPA portrait against a brick wall.",
+  "navella": "A smiling woman in a dark blouse against a textured wall.",
+  "dac": "A woman wearing glasses photographed against a softly lit background.",
+  "perkins": "A young man in a rust-colored jacket looking directly at the camera.",
+  "candy": "A glass of beer in front of colorful lights."
+})
+
+# Reuse published photographs, with bounded downloads and local responsive variants.
+from concurrent.futures import ThreadPoolExecutor
+from urllib.request import urlopen
+from hashlib import sha256
+from io import BytesIO
+remote=json.loads((here/'gallery.json').read_text())
+cache=Path('.photo-cache')
+cache.mkdir(exist_ok=True)
+def getphoto(key):
+    entry=remote[key]
+    dest=cache/(sha256(entry['files'][0].encode()).hexdigest()+'.jpg')
+    if dest.is_file():return key,dest
+    for path in entry['files']*2:
+        try:
+            assert re.fullmatch(r'20\d\d/\d\d/[\w.%-]+[.](?:jpe?g|webp)',path,re.I)
+            with urlopen('https://www.garrickhoffman.com/wp-content/uploads/'+path,timeout=14) as response:
+                data=response.read(14000000)
+            with Image.open(BytesIO(data)) as image:
+                assert max(image.size)>=700
+                image.verify()
+            dest.write_bytes(data)
+            return key,dest
+        except Exception as error:
+            last=error
+    raise RuntimeError(f'Could not load published image {key}') from last
+with ThreadPoolExecutor(max_workers=5) as pool:
+    files=dict(pool.map(getphoto,remote))
+new.update({name:item['alt'] for name,item in remote.items()})
+
 for name,alt in new.items():
-    file=next(Path('dist/_astro').glob(name+'.*.jpg')) if public else Path('src/assets/photos',name+'.jpg')
+    file=files[name] if name in files else next(Path('dist/_astro').glob(name+'.*.jpg')) if public else Path('src/assets/photos',name+'.jpg')
     with Image.open(file) as raw:
         img=ImageOps.exif_transpose(raw).convert('RGB')
         w,h=img.size
@@ -95,7 +137,7 @@ def home(s):
     bio=s[s.index('<section class="gh-spread gh-about'):]
 
     more='<nav class="field-index" aria-label="More work">'+''.join(link(k,v) for k,v in [('editorial','Editorial'),('events','Events'),('video','Film'),('acting','Acting'),('shop','Prints')])+'</nav>'
-    return opening+logos+amc+wed+brand+people+bio+more
+    return opening+logos+amc+wed+people+brand+bio+more
 
 def portraits(s):
     intro=s[s.index('<section class="gh-spread'):s.index('<div class="pair"')]
@@ -108,10 +150,15 @@ def portraits(s):
 
 def commercial(s):
     start=lead(s)+s[s.index('<div class="wrap"><ul class="logo-row'):s.index('<div class="feature">')]
-    first=band(pair(photo('timberhp'),textblock('A day on the floor.','I want to see the work as it happens. Show me the tool everyone reaches for, the room where the day begins and the person who knows the place best.',link('maine-commercial-photographer','Planning a shoot in Maine')),'field-narrow')+photo('woodard-curran','90vw'))
-    second=band(pair(textblock('Smith &amp; Wilkinson','A portrait at the table and a conversation on the way down the hall. I like having both when I’m introducing a team.'),photo('smith-wilkinson'))+photo('commercial-hallway','90vw'),'field-lake')
-    third=band(pair(photo('commercial-lifespace'),textblock('People in their element.','A walk through a Lifespace community calls for a different pace from a group portrait at the Roux Institute. Where the pictures will run matters, too. A website banner and a staff profile need different compositions.'))+photo('roux','90vw'))
-    return start.replace('sizes="100vw"','sizes="max(100vw, 133svh)"')+first+second+third+chapter('Taking the work outside?','Two photographs from my FallFest assignment for the Appalachian Mountain Club appeared in the September 2024 issue of Down East.',[('work/appalachian-mountain-club','The AMC assignment'),('work/down-east','Read the story')])+s[s.index('<section class="chapter" aria-labelledby="faq-heading">'):]
+    start=start.replace('I photograph your team at work and your products out in the world.','Active lifestyle, people at work and products in use. Based in Maine and available for travel.').replace('sizes="100vw"','sizes="max(100vw, 133svh)"')
+    outside=roll('ghp130','ghp115 ghp117','vast-handcycle ghp129',title='Appalachian Mountain Club',intro='I spent three assignments on the trails and water in Kokadjo and Freeport. AMC used the photographs in its marketing, brand guidelines and 150th anniversary magazine.',cta=link('work/appalachian-mountain-club','See the assignment'))
+    people=roll('ghp190','smith-wilkinson commercial-hallway','ghp202',title='Smith &amp; Wilkinson',tone='film-dark')
+    life=roll('commercial-lifespace lifespace-chicago',title='Lifespace Communities',tone='film-light')
+    work=roll('ghp128 timberhp','norridgewock shora',title='People at work',intro='I like to photograph people where they spend their day. A mill floor, a firehouse and a studio call for three very different portraits.')
+    products=roll('ghp120 ghp121','ghp132 candy',title='Out in the world',tone='film-olive')
+    staff=roll('woodard-curran ghp180',title='Woodard &amp; Curran')
+    studio=roll('ghp235 ghp236 ghp237',title='IDEXX',tone='film-light')
+    return start+outside+people+life+studio+work+products+staff+chapter('Planning a shoot in Maine?','Send me the location, timing and where the photographs will run. Licensing depends on how you’ll use the work.',[('maine-commercial-photographer','What to include in a brief'),('#inquiry','Discuss a project')])+s[s.index('<section class="chapter" aria-labelledby="faq-heading">'):]
 
 def outdoor(s):
     hero=replace_frame(lead(s),'franc-ridge-081',photo('fallfest-kayak','100vw',True))
@@ -125,6 +172,73 @@ guides={
 def guide(p):
     h,sub,a,b,c,d,path,label,one,two=guides[p]
     return '<header class="field-heading"><h1>'+h+'</h1><p>'+sub+'</p></header>'+band(pair(photo(one),textblock(a,b)),'field-paper')+band(pair(textblock(c,d,link(path,label)),photo(two)))
+
+
+# Each row shares a baseline, with individual track widths taken from the photographs.
+def roll(*rows, title='',tone='',intro='',cta='',anchor=''):
+    sections=[]
+    for row in rows:
+        names=row.split()
+        tracks=[]
+        for name in names:
+            w,h=map(int,re.search(r'--photo-ratio:\s*(\d+)/(\d+)',frames[name]).groups())
+            tracks.append(w/h)
+        cols=' '.join(f'{v:.5f}fr' for v in tracks)
+        pics=[]
+        for name,ratio in zip(names,tracks):
+            pic=photo(name)
+            wide=round(91*ratio/sum(tracks))
+            phone=90 if len(names)==1 or (len(names)==3 and name==names[0]) else 45
+            if len(names)==2 and min(tracks)>1.15:
+                phone=90
+                pic=pic.replace('class="frame','class="frame landscape-pair',1)
+            pics.append(re.sub(r' sizes="[^"]+"',f' sizes="(max-width:740px) {phone}vw, (min-width:1520px) {round(wide*14.5)}px, {wide}vw"',pic))
+        sections.append(f'<div class="film-row film-{len(names)}" style="--columns:{cols}">'+''.join(pics)+'</div>')
+    heading=('<header><h2>'+title+'</h2>'+('<p>'+intro+'</p>' if intro else '')+'</header>') if title else ''
+    ident=' id="'+anchor+'"' if anchor else ''
+    tag='section' if title else 'div'
+    return f'<{tag} class="film {tone}" data-album{ident}><div class="film-inner">'+heading+''.join(sections)+cta+f'</div></{tag}>'
+
+def middle(p,s):
+    if p=='video':
+        return s+roll('kings-queens-day3 kings-queens-153','wrong-lanes-172 kings-queens-32',title='Between takes',intro='I also photograph cast and crew on set. These are from Wrong Lanes and Kings &amp; Queens.',cta=link('work/kings-and-queens','On set in Portland'),tone='film-dark')
+    if p=='about':
+        return s+roll('franc-ridge-106','vast-handcycle katahdin-campfire',title='Off the clock',intro='Hiking, biking, camping. A fair number of my assignments involve the very things I’d be doing on a day off.',tone='film-dark')
+    if p=='acting':
+        return s+roll('kings-queens-153 kings-queens-day3',title='Behind the camera',intro='I also photograph actors and the crews around them. These are set photographs from Kings &amp; Queens.',cta=link('work/kings-and-queens','See the production'),tone='film-dark')
+    if p=='portraits':
+        return s+roll('perkins navella dac','ghp51 ghp53','shora',title='At work and after hours',tone='film-dark')
+    if p=='journal':
+        return s.replace('<ol class="journal-list',roll('maiden-cliff amc-cabin pierce-eisenhower',tone='film-light')+'<ol class="journal-list')
+    if p=='work/down-east':
+        return s+roll('fallfest-hikers','amc-cabin wolfes-neck',title='More from the Appalachian Mountain Club',tone='film-dark',cta=link('work/appalachian-mountain-club','See the assignment'))
+    if p.startswith('2025/04/04/'):
+        return s+roll('ice-fishing coastal-mood surfer',title='Three years in the field')
+    if p.startswith('2025/03/19/'):
+        return s+roll('ghp130','fallfest-cyclist fallfest-hikers',cta=link('work/down-east','More from FallFest'))
+    if p.startswith('2021/03/24/'):
+        return s+roll('kings-queens-day3 kings-queens-32',title='On set in Portland',cta=link('work/kings-and-queens','Kings &amp; Queens'))
+    return s
+
+def enrich(p,s):
+    if p=='weddings':
+        s=s.replace('<div class="wd-row wd-party">',roll('ghp148 ghp8','ghp13 ghp15')+'<div class="wd-row wd-party">')
+        s=s.replace('<div class="wd-row wd-three">',roll('ghp26','ghp160','ghp159 ghp161')+'<div class="wd-row wd-three">')
+        s=s.replace('<div class="wd-row wd-pair">',roll('ghp153 ghp154','ghp17 ghp18')+'<div class="wd-row wd-pair">')
+        s=s.replace('<div class="wd-row wd-music">',roll('ghp20 ghp21','ghp143 ghp144')+'<div class="wd-row wd-music">')
+        s=s.replace('Ask to see a full wedding. Look for the moments between portraits, how the room looks after dark and the faces of the people in the back row. When you write, tell me what you’d love to see and ask for my wedding guide.','I’ve photographed weddings at Migis Lodge in Casco and French’s Point in Stockton Springs, and a reception at Bissell Brothers. Getting married inland? I’d love to hear about it. I deliver the full album in six to eight weeks.')
+        return s.replace('Before you pick a photographer','From the lake to the coast')
+    if p=='portraits':
+        s=s.replace('<div class="field-pair">',roll('ghp55 ghp59 ghp57','ghp62 ghp63','ghp249 ghp250','ghp65 ghp67')+'<div class="field-pair">',1)
+        return middle(p,s)
+    if p=='outdoor-lifestyle':
+        return s.replace('<section class="field-band field-lake"',roll('ghp88','franc-ridge-106 franc-ridge-131','ghp115 ghp119','ghp116 ghp117','ghp94 ghp95 ghp96',title='Above the trees and back again',tone='film-light')+'<section class="field-band field-lake"').replace('<section class="field-band field-note"',roll('wolfes-neck ghp76','pierce-eisenhower katahdin-campfire',title='Winter light')+'<section class="field-band field-note"')
+    if p=='events':
+        opening=s.split('<h2 class="sheet-title">')[0]
+        return opening+roll('ghp183 ghp184','ghp171 ghp172','ghp167 ghp168 ghp170','ghp212 ghp213','ghp176 ghp175',title='Concerts',anchor='concerts',tone='film-olive')+roll('ghp43 ghp42','ghp49 ghp50','ghp48 ghp47',title='Moonlit Ridge gala',tone='film-dark')+roll('ghp211 ghp225','roux ghp226',title='Roux Institute')+roll('ghp38 ghp39','ghp40 ghp41',title='My Maine launch')+roll('ghp30 ghp29','ghp35 bam-opening ghp34','pride-parade cowboy',title='Out in the community',tone='film-light')+roll('quinceanera ghp36','ghp37',title='The dance floor',tone='film-olive')
+    if p=='editorial':
+        return s.split('<h2 class="sheet-title">')[0]+roll('ghp91 ghp90','ghp182',title='The Maine Monitor',intro='I freelanced for The Maine Monitor from 2021 to 2025. My photographs have also appeared in TIME, Northern Woodlands and Down East.',tone='film-light')+roll('ghp256 ghp257','public-defenders ghp77',title='Editorial portraits')+roll('nyc ghp83','ghp78 ghp79','ghp80 ghp81',title='New York',tone='film-dark')+roll('ghp122 ghp125','editorial-harvest ghp123','ghp126 ghp124',title='Back in Maine',intro='From portraits for the paper to an afternoon at the Common Ground Fair.',cta=link('work/down-east','The Down East feature'))
+    return middle(p,s)
 
 def revise(p,s):
     if p in guides:return guide(p)
@@ -150,10 +264,6 @@ def revise(p,s):
         return s.replace('<ol class="journal-list',chapter('Notes from the field','Where to meet for family pictures, what to send with a production brief and how to plan a day outside.',[('maine-wedding-photographer','Wedding planning'),('maine-commercial-photographer','Commercial briefs'),('new-hampshire-outdoor-photography','Winter in the Whites')])+'<ol class="journal-list')
     if p=='work/appalachian-mountain-club':
         return re.sub('<p class="between">The Appalachian Mountain Club hired me.*?</p><p class="between">.*?</p>','<p class="between">Three assignments. Two stays in my own cabin. In Kokadjo I followed members from the gravel roads to the water. The third trip brought me south to Wolfe’s Neck in Freeport.</p>',s)
-    if p=='events':return s+chapter('What’s happening offstage?','Tell me who’s performing, when the doors open and where I can move during the show. If the crowd is part of the story, I want to know that too.',[('#inquiry','Send the schedule')])
-    if p=='editorial':return s+chapter('From assignment to print','My first photography job was for weekly papers in southern Maine. In September 2024, two photographs from a FallFest assignment appeared in Down East.',[('work/down-east','Inside the feature'),('#inquiry','Send an assignment')])
-    if p=='video':return s+chapter('Between takes','There’s another story happening just outside the frame. Here’s what I photographed on the set of Kings &amp; Queens.',[('work/kings-and-queens','See the set photographs')])
-    if p=='acting':return s+chapter('Have a part in mind?','Include the role, production dates and where you’re filming. Let me know if you’d like current materials.',[('#inquiry','Ask about availability')])
     return s
 
 stories=dict(line.split('|',1) for line in (here/'prints.txt').read_text().splitlines() if line)
@@ -270,11 +380,11 @@ for p,file in pages.items():
     else:
         old=beforeform(s)
         if old:
-            s=s.replace(old,revise(p,old),1)
+            s=s.replace(old,enrich(p,revise(p,old)),1)
         s=inquiry(p,s)
     s=re.sub(r'<nav id="site-nav".*?</ul></nav>',nav,s,flags=re.S)
     s=s.replace('<nav aria-label="Footer">','<nav aria-label="Footer">'+link('faq','FAQ')+link('acting','Acting')+link('portraits','Portraits'))
-    s=s.replace('</head>',f'<link rel="stylesheet" href="{base}/field/field.css?v=64c"><script defer src="{base}/field/field.js?v=64c"></script></head>')
+    s=s.replace('</head>',f'<link rel="stylesheet" href="{base}/field/field.css?v=gallery2"><script defer src="{base}/field/field.js?v=gallery2"></script></head>')
     s=s.replace('<main id="main">',f'<main id="main" data-page="{p or "home"}">')
     def eager(m):
         img=m[0].replace('loading="lazy"','loading="eager"')

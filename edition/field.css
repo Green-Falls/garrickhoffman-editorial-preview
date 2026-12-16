@@ -176,3 +176,38 @@ main[data-page]{overflow-wrap:break-word}
 @media(min-width:761px){
  [data-page=outdoor-lifestyle] .hero-scrim{background:linear-gradient(#0a1c1ee0,transparent 31%),linear-gradient(82deg,#0e2121ed,#11232383 32%,transparent 68%)}
 }
+
+/* Galleries follow each photograph's native aspect ratio. */
+.film {padding-block:clamp(44px,6vw,98px);background:var(--cream);color:var(--olive)}
+.film-inner {width:min(91%,1320px);margin:auto;--film-gap:clamp(10px,1.3vw,20px)}
+.film header {display:flex;justify-content:space-between;gap:32px;align-items:end;margin-bottom:clamp(24px,3.1vw,52px)}
+.film h2 {font:500 clamp(36px,4.4vw,76px)/1.03 "National Park",sans-serif;max-width:19ch;color:inherit;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.film header p {font-size:clamp(17px,1.3vw,21px);max-width:41ch;line-height:1.55;margin:0;text-wrap:pretty}
+.film-row {display:grid;grid-template-columns:var(--columns);gap:var(--film-gap);align-items:center}
+.film-row+.film-row {margin-top:var(--film-gap)}
+.film-row .frame {width:100%;height:auto;margin:0;min-width:0;aspect-ratio:var(--photo-ratio);background:transparent}
+.film-row .frame img {object-fit:contain;transform:none}
+.film-dark {background:var(--lake);color:var(--cream)}
+.film-olive {background:var(--olive);color:var(--cream)}
+.film-light {background:var(--paper64)}
+.film .field-link {margin-top:28px}
+@media(max-width:740px){
+ .film header{display:block}
+ .film header p{margin-top:14px}
+ .film-inner{width:calc(100% - 32px)}
+ .film-3{grid-template-columns:1fr 1fr}
+ .film-3 .frame:first-child{grid-column:1/-1}
+ .film-row.film-3:has(.frame:first-child.is-portrait){grid-template-columns:var(--columns)}
+ .film-row.film-3:has(.frame:first-child.is-portrait) .frame:first-child{grid-column:auto}
+}
+
+.wd-day .film,.wd-sun .film,.wd-night .film,.field-shell .film{background:transparent;padding-block:clamp(20px,3vw,44px)}
+.wd-day .film-inner,.wd-sun .film-inner,.wd-night .film-inner,.field-shell .film-inner{width:100%}
+.wd-sun .film+.wd-pair{margin-top:0}
+.film-row img[role=button]:focus-visible{outline:3px solid var(--ochre);outline-offset:-4px}
+
+.film-row.film-3{grid-template-columns:var(--columns)}
+.film-row.film-3 .frame:first-child{grid-column:auto}
+@media(max-width:740px){
+ .film-row.film-2:has(.landscape-pair){grid-template-columns:1fr}
+}

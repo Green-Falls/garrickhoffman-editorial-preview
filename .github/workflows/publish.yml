@@ -89,10 +89,21 @@ jobs:
           PY
           test -f dist/index.html
           test -f dist/weddings/index.html
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: gallery
+        with:
+          path: .photo-cache
+          key: portfolio-images-v1-public-${{ hashFiles('edition/gallery.json') }}
+          restore-keys: portfolio-images-v1-
       - name: Compose the separate 6.4 edition
         run: |
           python3 -m pip install Pillow==11.3.0
           python3 edition/edition.py public
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: steps.gallery.outputs.cache-hit != 'true'
+        with:
+          path: .photo-cache
+          key: portfolio-images-v1-public-${{ hashFiles('edition/gallery.json') }}
       - name: Validate the storefront before publishing
         run: |
           npm install --no-save --ignore-scripts playwright@1.57.0
