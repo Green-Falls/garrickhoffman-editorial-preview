@@ -246,7 +246,7 @@ def revise(p,s):
     if p=='portraits':return portraits(s)
     if p=='commercial':return commercial(s)
     if p=='outdoor-lifestyle':return outdoor(s)
-    if p=='contact':return '<header class="field-heading contact-start"><h1>Get in touch</h1><a href="tel:+12079396304">(207) 939-6304</a></header>'
+    if p=='contact':return '<header class="field-heading contact-start"><h1>Get in touch</h1></header>'
     if p=='weddings':
         s=s.replace('<div class="wedding-questions',chapter('Before you pick a photographer','Ask to see a full wedding. Look for the moments between portraits, how the room looks after dark and the faces of the people in the back row. When you write, tell me what you’d love to see and ask for my wedding guide.',[('maine-wedding-photographer','Planning a wedding in Maine'),('#inquiry','Ask for the guide')])+'<div class="wedding-questions')
         return s.replace('I take my work seriously, even if I don’t take myself too seriously. I’ve been a professional photographer since 2017, and I’m fully insured.','I got my start photographing people for weekly papers in southern Maine. Weddings give me another excuse to keep an eye on the whole room, especially when everyone else is looking at the two of you. I’ve worked professionally since 2017 and I’m fully insured.')
