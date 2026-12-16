@@ -28,7 +28,7 @@ try {
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('Escape');
     await page.locator('dialog[open]').waitFor({state:'hidden',timeout:4000});
-    await page.locator('#weddings .hero-copy a').click();
+    await page.locator('#weddings .hero-copy a.button').click();
     assert.ok(page.url().endsWith('#inquiry'));
     console.log('wedding layout passed',width);
     await page.close();

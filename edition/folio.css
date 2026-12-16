@@ -1,0 +1,252 @@
+/* The same typefaces, spacing and paper stock carry through every page. */
+:root{--margin65:clamp(20px,6vw,110px);--air:clamp(64px,8vw,142px);--g:clamp(10px,1.42vw,26px);--paper:#f2eee3;--pine:#203a38;--title:500 clamp(40px,4.6vw,78px)/1.02 "National Park",sans-serif;--reading:400 clamp(17px,1.33vw,21px)/1.62 "Public Sans",sans-serif}
+body{font-kerning:normal;-webkit-font-smoothing:antialiased}
+main :is(h1,h2,h3){text-wrap:balance}
+main p{text-wrap:pretty}
+main [id],#inquiry{scroll-margin-top:104px}
+body :is(button,a):focus-visible{outline-offset:4px}
+body :is(.button,button[type=submit],.s-action){font-size:16px;letter-spacing:0;min-height:52px;padding:14px 24px}
+body .site-header .nav a{display:inline-flex;align-items:center;min-height:44px}
+body .site-header .nav-inquire a{border-bottom:2px solid var(--ochre)}
+main .crumbs{font-size:14px}
+main .crumbs a{min-height:44px;align-items:center;display:inline-flex}
+main .text-link,main .field-link,main .folio-link{min-height:46px;display:inline-flex;align-items:center;gap:12px}
+.folio-link{font:600 16px/1.5 "Public Sans",sans-serif;color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
+.folio-link:after{content:'↗';font-size:18px}
+.folio-wrap{width:min(88%,1320px);margin-inline:auto}
+.jumpbar{border-block:1px solid #46473936;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px max(var(--margin65),calc(50% - 660px));color:#303b34;background:var(--paper)}
+.jumpbar div{display:flex;gap:clamp(18px,2.6vw,44px);flex-wrap:wrap}
+.jumpbar :is(a,button){color:inherit;min-height:46px;display:inline-flex;align-items:center;align-self:center;justify-content:center;font:500 16px/1.35 "Public Sans",sans-serif;text-decoration:none;border:0;background:transparent;padding:0}
+.jumpbar a{background:linear-gradient(var(--ochre),var(--ochre)) left bottom 5px/0 2px no-repeat;transition:background-size .35s}
+.jumpbar a:hover,.jumpbar a[aria-current]{background-size:100% 2px}
+.jumpbar .index-open{gap:12px;font-weight:650}
+.index-open span{width:7px;height:7px;box-shadow:9px 0,0 9px,9px 9px;background:currentColor;margin:0 10px 9px 0}
+body [hidden]{display:none!important}
+#weddings .hero-copy h1{font-size:clamp(52px,5.35vw,96px);letter-spacing:-.033em;line-height:1;max-width:12ch}
+#weddings .hero-copy .folio-link{color:#fff;margin:0 0 0 24px;vertical-align:middle}
+#weddings .hero-scrim{background:linear-gradient(#0d1717ac,transparent 30%),linear-gradient(60deg,#0e1616eb,transparent 58%)}
+#weddings .hero-stage{min-height:clamp(660px,91svh,1020px)}
+#weddings .hero-copy{width:min(88%,1500px)}
+#weddings :is(.daybook,.meet,.folio-faq) h2,.folio-panel h2{font:var(--title);letter-spacing:-.032em;color:inherit;margin:0 0 24px}
+#weddings :is(.daybook,.meet) p{font:var(--reading);color:inherit;max-width:38ch;margin:0}
+#weddings .daybook .frame{background:transparent;display:block;width:100%;height:auto;aspect-ratio:var(--photo-ratio)}
+.folio-spread{display:grid;grid-template-columns:var(--tracks);gap:var(--g);align-items:center}
+.doorway,.meet,.night-intro,.night-end,.folio-faq{display:grid;grid-template-columns: .9fr 1.1fr;gap:clamp(42px,9vw,165px);align-items:center;max-width:1100px;margin-inline:auto}
+.doorway,.meet{padding-block:var(--air)}
+.doorway h2{max-width:12ch}
+.doorway>div:not(.frame){position:relative}
+.doorway>div:not(.frame):before,.meet>div:before,.night-intro>div:not(.frame):before{content:"";width:64px;height:2px;background:var(--ochre);display:block;margin-bottom:30px}
+.small-strip{margin-block:var(--g) var(--air)}
+.friendship{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:5vw;margin-bottom:var(--air)}
+.friendship .frame:last-child{margin-top:12%!important}
+.vows{background:var(--olive);color:var(--paper);padding:var(--air) 0}
+.side-intro{display:flex;align-items:center;gap:7vw;justify-content:space-between;margin-bottom:clamp(36px,5vw,90px)}
+.side-intro h2{max-width:11ch;margin:0!important}
+.coast{width:min(100%,1920px);margin:auto}
+.shore-pair{width:min(88%,1320px);margin:var(--g) auto 0}
+.outside{padding-block:var(--air)}
+.pause{grid-template-columns:1.1fr .9fr}
+.barn{width:78%;margin-inline:auto}
+.sunset{margin-top:var(--air)}
+.night{background:#172f2e;color:#faf7ef;padding-block:var(--air)}
+.night-intro{margin-bottom:var(--air)}
+.night-intro h2{max-width:12ch}
+.details-pair{width:76%;margin:0 auto var(--air)}
+.dance-wide{width:min(100%,1800px);margin:var(--g) auto var(--air)}
+.night-end{grid-template-columns:1.15fr .85fr}
+.voice{margin:0 auto;text-align:center;background:var(--pine);color:#faf7ef;padding:var(--air) var(--margin65)}
+.voice blockquote,.gh-review blockquote{font:500 clamp(32px,3.95vw,70px)/1.13 "National Park",sans-serif;letter-spacing:-.022em;max-width:28ch;margin:auto;color:inherit;text-wrap:balance}
+.voice figcaption{display:block;color:inherit;font-size:16px;line-height:1.55;margin-top:28px;font-weight:500}
+.voice figcaption:before{content:'';display:block;width:42px;height:2px;background:var(--ochre);margin:0 auto 22px}
+.night-end .voice{padding:0;text-align:left;background:transparent}
+.night-end .voice blockquote{font-size:clamp(28px,3vw,50px);line-height:1.16;margin:0;text-wrap:pretty}
+.night-end .voice figcaption:before{margin-left:0}
+.meet{grid-template-columns:.72fr 1fr;max-width:1010px}
+.meet .folio-link{margin-top:18px}
+.folio-faq{max-width:1220px;align-items:start;grid-template-columns:.8fr 1.2fr;gap:6%;padding:clamp(42px,6vw,102px) 0 var(--air);border-top:1px solid #46473949}
+.folio-faq .faq{margin:0;max-width:none}
+main .faq details,main .faq details[open]{background:none}
+main .faq summary{min-height:64px;padding:18px 36px 18px 0;font:500 clamp(20px,1.7vw,27px)/1.25 "National Park",sans-serif}
+main .faq details p{padding:0 28px 20px 0;font:var(--reading)}
+main .film h2,main .field-text h2,main .gh-spread h2,main .inquiry-copy h2{letter-spacing:-.028em;line-height:1.04;text-wrap:balance}
+main .field-text h2{font-size:clamp(38px,4.4vw,74px)}
+main .film header{align-items:center;gap:6%}
+main .film header h2{margin-bottom:0}
+main .film header p{font:var(--reading);max-width:40ch}
+main .film .film-inner{max-width:1320px}
+main[data-page=commercial] .film:first-of-type .film-row:first-of-type,main[data-page=commercial] #outdoors .film-row:first-of-type{width:min(100vw,1700px);margin-left:50%;transform:translateX(-50%)}
+main[data-page=commercial]{overflow:clip}
+main[data-page=commercial] #outdoors .film-row:nth-of-type(2){width:80%;margin:var(--air) auto}
+main[data-page=commercial] #brands .film-row:first-of-type{max-width:980px;margin:auto}
+main[data-page=commercial] #brands .film-row:nth-of-type(2){width:74%;margin:clamp(30px,5vw,85px) auto}
+main[data-page=commercial] #brands .film-row:last-child{max-width:1080px;margin:auto}
+main[data-page=commercial] #teams .film-inner,main[data-page=events] #meetings .film-inner{max-width:1110px}
+main[data-page=events] #concerts .film-row:nth-of-type(even),main[data-page=editorial] #new-york .film-row:nth-of-type(even){width:76%;margin:var(--air) auto}
+main[data-page=home] .gh-cover .hero-copy h1{letter-spacing:-.035em;font-size:clamp(50px,5.85vw,102px)}
+main[data-page=home] .gh-about .gh-two{align-items:center}
+main[data-page=home] .gh-about h2{font:var(--title)}
+main[data-page=home] .gh-about p{font:var(--reading);max-width:40ch}
+main[data-page=home] .gh-intro h2{max-width:18ch}
+main[data-page=home] .gh-intro>div{flex-basis:410px}
+main[data-page=home] .voice{background:var(--paper);color:var(--olive)}
+main[data-page=portfolio] .work-index{gap:var(--air) 6%}
+main[data-page=portfolio] .work-entry{justify-content:end}
+main[data-page=portfolio] .work-entry:nth-child(2n){transform:translateY(52px)}
+main[data-page=portfolio] .work-entry:nth-child(4n+2) .frame{aspect-ratio:1}
+main[data-page=portfolio] .work-entry:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.4fr;align-items:center}
+main[data-page=portfolio] .work-entry:last-child .frame{aspect-ratio:1.5}
+main[data-page=portfolio] .work-entry:last-child .frame img{object-position:50% 78%}
+main[data-page=portfolio] .frame-link img[src*="ghp172"]{object-position:50% 50%}
+main[data-page=contact] .contact-start{padding-bottom:40px}
+.type-links{display:flex;gap:20px;flex-wrap:wrap}
+.type-links a{font:500 17px/1.3 "Public Sans",sans-serif;display:flex;align-items:center;min-height:44px}
+.inquiry .form .guide-choice{display:flex;gap:12px;align-items:center;min-height:46px;cursor:pointer;font-size:16px}
+.inquiry .form input[type=checkbox]{appearance:auto;accent-color:var(--pine);width:22px;height:22px;min-height:22px;padding:0;margin:0}
+.inquiry .form :is(input,textarea,select):focus{outline:2px solid var(--pine);outline-offset:2px}
+.inquiry .form :is(input,textarea,select):not([type=checkbox]){background:#fcfbf6;border-color:#777565}
+.inquiry .form label{font-size:15px;line-height:1.35}
+.inquiry-copy .reply-time{font-size:16px;color:var(--lake);margin:18px 0 0}
+.inquiry .inquiry-grid{max-width:1180px}
+.inquiry .inquiry-direct a{min-height:46px;font-size:clamp(17px,1.55vw,22px)}
+.inquiry .inquiry-direct{margin-top:10px}
+.inquiry .form .form-note{max-width:55ch}
+.folio-panel{position:fixed;inset:0;max-width:none;max-height:none;width:100%;height:100dvh;padding:0;border:none;color:var(--olive);background:var(--paper);overscroll-behavior:contain}
+html:has(.folio-panel[open]){overflow:hidden}
+.panel-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 4vw;background:var(--paper);border-bottom:1px solid #46473944}
+.panel-bar h2{font-size:clamp(26px,2.8vw,48px);margin:0}
+.close-panel,.remove-print,.saved-open,.save-print{border:0;border-bottom:1px solid currentColor;min-height:46px;display:inline-flex;align-items:center;padding:0 4px;background:none;color:inherit;font:600 16px/1.3 "Public Sans",sans-serif;cursor:pointer}
+.close-panel:after{content:'×';font-size:24px;margin-left:10px}
+.panel-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4vw;padding:3vw 4vw 80px}
+.shot-link{display:grid;place-items:center;aspect-ratio:1;padding:0;width:100%;border:0;background:transparent;cursor:zoom-in;min-width:0}
+.shot-link img{width:100%;height:100%;object-fit:contain;min-height:0}
+.viewer-stage .back-index{grid-column:1;grid-row:1}
+body .viewer-stage{grid-template-columns:1fr auto 1fr}
+body .viewer-stage button{min-width:72px;border:0;min-height:48px;font-size:16px}
+body .viewer-stage button:hover{color:var(--ochre)}
+.viewer-stage img{touch-action:pan-y pinch-zoom}
+body dialog.viewer{background:#111b19;padding:max(env(safe-area-inset-top),10px) 16px max(env(safe-area-inset-bottom),12px)}
+.save-note{margin:24px 4vw 0}
+.pick-link{display:block;text-decoration:none;font:500 23px/1.24 "National Park",sans-serif}
+.pick img{display:block;aspect-ratio:1;width:100%;object-fit:contain;margin-bottom:14px}
+.pick .remove-print{font-size:15px;font-weight:400;margin-top:8px}
+.empty{grid-column:1/-1}
+#print-shop .s-nav .saved-open{margin-left:auto;font-size:15px}
+#print-shop .save-print{margin:0 0 18px;gap:8px}
+.save-print:before{content:'♡';font-size:23px}
+.save-print[aria-pressed=true]:before{content:'♥'}
+#print-shop .s-card{display:block}
+#print-shop .s-card h3{line-height:1.15;letter-spacing:-.018em}
+@media(prefers-reduced-motion:no-preference){
+ .seen{animation:unfold .85s cubic-bezier(.15,.78,.29,1) both}
+ @keyframes unfold{from{opacity:.86;translate:0 14px}to{opacity:1;translate:0 0}}
+ .folio-panel[open]{animation:enter-panel .32s ease-out}
+ @keyframes enter-panel{from{opacity:.6;translate:0 10px}}
+ .button,.folio-link,.field-link,.jumpbar button,.shot-link,.viewer-stage button,.save-print,.saved-open{transition:color .3s,background-color .3s,opacity .35s}
+ .folio-link:after{transition:translate .3s}
+ .folio-link:hover:after{translate:3px -3px}
+ .jumpbar button:hover,.shot-link:hover{opacity:.75}
+}
+
+@media(max-width:1023px){
+ .jumpbar div{gap:16px}
+ .jumpbar :is(button,a){font-size:15px}
+ .panel-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .doorway,.night-intro,.night-end,.meet{gap:6vw}
+ .folio-faq{grid-template-columns:1fr;gap:28px}
+ main[data-page=home] .gh-intro>div{flex-basis:auto}
+ .site-header .nav li a{min-height:48px}
+ body.nav-open .site-header .nav{max-height:calc(100dvh - 72px);overflow:auto;overscroll-behavior:contain}
+ #print-shop .s-nav div{flex-basis:100%}
+ #print-shop .s-nav .saved-open{margin:0}
+}
+@media(max-width:760px){
+ :root{--air:54px;--title:500 clamp(35px,9.6vw,52px)/1.06 "National Park",sans-serif;--reading:400 17px/1.55 "Public Sans",sans-serif}
+ .folio-wrap{width:calc(100% - 40px)}
+ main[data-page=home] .gh-cover .hero-copy h1{font-size:clamp(30px,9.55vw,54px)}
+ main[data-page=home] .gh-cover .hero-copy .button{padding:10px 14px}
+ main[data-page=home] .gh-cover .hero-copy .field-link{margin-left:10px}
+ main[data-page=home] .gh-intro>div{flex:0 1 auto}
+ main[data-page=home] .gh-intro h2{font-size:clamp(34px,9vw,48px)}
+ main[data-page=home] .gh-links{gap:10px;flex-wrap:wrap;justify-content:start}
+ main[data-page=home] .gh-links a{font-size:15px}
+ main .field-text h2,main .film h2{font-size:clamp(33px,9vw,46px)}
+ main .film header p{margin-top:16px}
+ main .film,main .field-band{padding-block:46px}
+ main .field-shell .film{padding-block:0}
+ main .film-inner .film-row.film-3,main .film-inner .film-row.film-3:has(.frame:first-child.is-portrait){grid-template-columns:1fr 1fr;gap:10px}
+ main .film-inner .film-row.film-3 .frame:first-child,main .film-inner .film-row.film-3:has(.frame:first-child.is-portrait) .frame:first-child{grid-column:1/-1;max-width:78%;justify-self:center}
+ main[data-page] .film[id] .film-inner .film-row{width:100%;margin-block:0 10px}
+ main[data-page=portfolio] .work-entry:nth-child(2n){transform:none}
+ main[data-page=portfolio] .work-entry:last-child{display:flex}
+ main[data-page=portfolio] .work-entry:nth-child(4n+2) .frame{aspect-ratio:5/4}
+ main[data-page=portfolio] .work-index{gap:40px}
+ main[data-page=portfolio] .field-index{gap:0 16px}
+ main .field-note .field-text{width:100%}
+ .jumpbar{padding:10px 20px 12px;display:block}
+ .jumpbar .index-open{justify-content:center;width:100%;min-height:50px;font-size:16px}
+ .jumpbar div{gap:2px 18px;justify-content:center;border-top:1px solid #46473936}
+ .jumpbar a{font-size:15px;min-height:44px}
+ #weddings .hero-stage{min-height:clamp(610px,87svh,860px);padding-bottom:0}
+ #weddings .hero-copy{width:calc(100% - 40px);padding-top:clamp(98px,13svh,136px)}
+ #weddings .hero-copy h1{font-size:clamp(32px,min(10.5vw,5.2svh),57px);margin-bottom:18px;letter-spacing:-.026em}
+ #weddings .hero-copy .button{padding:10px 16px;min-height:48px;font-size:15px}
+ #weddings .hero-copy .folio-link{font-size:15px;gap:5px;margin-left:13px}
+ #weddings .hero-scrim{background:linear-gradient(#0c1414de 0%,#0c141498 33%,transparent 57%)}
+ .doorway,.meet,.night-intro,.night-end,.folio-faq,.side-intro{display:grid;grid-template-columns:1fr;gap:28px}
+ .doorway>div:not(.frame):before,.meet>div:before,.night-intro>div:not(.frame):before{margin-bottom:20px;width:48px}
+ .doorway>div:not(.frame),.night-intro>div:not(.frame){grid-row:1}
+ #weddings :is(.daybook,.meet,.folio-faq) h2{margin-bottom:16px;max-width:16ch}
+ .morning .doorway{padding-bottom:10px}
+ .morning .doorway .frame,.pause .frame,.night-intro .frame{max-width:82%;justify-self:center}
+ .morning>.folio-spread:not(.small-strip),.night .folio-wrap>.folio-spread:not(.details-pair){grid-template-columns:1fr}
+ .small-strip,.outside>.folio-spread:first-child,.sunset{grid-template-columns:1fr 1fr}
+ .small-strip>.frame:first-child,.outside>.folio-spread:first-child>.frame:last-child{grid-column:1/-1}
+ .friendship{grid-template-columns:1fr;gap:var(--g)}
+ .friendship .frame:last-child{margin-top:0!important}
+ .side-intro{gap:0}
+ .shore-pair,.barn,.details-pair{width:100%}
+ .shore-pair{width:calc(100% - 32px)}
+ .night-intro,.details-pair{margin-bottom:24px}
+ .night-end .frame{max-width:80%;justify-self:center}
+ .meet{grid-template-columns:1fr}
+ .meet>a{width:65%;max-width:280px}
+ .folio-faq .folio-link{margin-top:0}
+ .voice{padding:50px 24px}
+ .voice blockquote,.night-end .voice blockquote{font-size:clamp(26px,7.3vw,37px);line-height:1.18;text-wrap:pretty}
+ .voice figcaption{font-size:15px;line-height:1.5;margin-top:20px}
+ .voice figcaption:before{margin-bottom:18px}
+ .night-end .voice{width:100%}
+ .panel-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:16px 14px 80px}
+ .print-panel .panel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+ .pick-link{font-size:19px}
+ .shot-link{aspect-ratio:3/4}
+ body dialog.viewer{padding-inline:6px}
+ body .viewer-stage{gap:6px;grid-template-columns:1fr auto 1fr}
+ .viewer-stage .viewer-index{font-size:14px}
+ body .viewer-stage button{min-width:68px;padding-inline:12px}
+ .type-links{gap:5px 20px}
+ .type-links a{font-size:16px}
+ main .inquiry .form{gap:18px 12px}
+ main .inquiry-grid{gap:24px}
+ main .inquiry .form .draft-actions button{flex:1 1 100%}
+ main .inquiry-direct a{font-size:16px}
+ main .inquiry-compact .form label{grid-column:1/-1}
+ main .inquiry-compact .form input{max-width:100%}
+ #print-shop .s-nav{gap:4px 16px}
+ #print-shop .s-nav div{column-gap:16px;row-gap:0}
+ #print-shop .s-nav a{font-size:14px;min-height:44px}
+ #print-shop .s-card h3{font-size:clamp(19px,5vw,24px)}
+ .footer-directory .footer-email>a{font-size:clamp(18px,5.7vw,25px)}
+}
+@media(max-width:374px){
+ #weddings .hero-copy .button{padding-inline:11px;font-size:14px}
+ #weddings .hero-copy .folio-link{font-size:14px;margin-left:8px}
+ #weddings .hero-copy .folio-link:after{display:none}
+ .jumpbar div{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+ .jumpbar a{font-size:14px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ body .viewer-stage{grid-template-rows:44px minmax(0,1fr) 44px}
+ body .viewer-stage button{min-height:44px}
+ #weddings .hero-copy{padding-top:96px}
+}
